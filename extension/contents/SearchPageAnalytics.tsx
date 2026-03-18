@@ -1205,67 +1205,123 @@ const extractProductData = (candidate: ProductCandidate, index: number): Product
   // Extract shop location
   let shopLocation = 'Unknown';
 
-  // Strategy 1: Cari text location dengan pattern kota Indonesia
-  const locationKeywords = [
-    'Jakarta', 'Bandung', 'Surabaya', 'Medan', 'Bekasi', 'Tangerang', 'Depok',
-    'Semarang', 'Palembang', 'Makassar', 'South Tangerang', 'Batam', 'Bogor',
-    'Pekanbaru', 'Bandar Lampung', 'Malang', 'Padang', 'Denpasar', 'Samarinda',
-    'Tasikmalaya', 'Pontianak', 'Cimahi', 'Balikpapan', 'Jambi', 'Surakarta',
-    'Banjarmasin', 'Cirebon', 'Kupang', 'Magelang', 'Ambon', 'Manado',
-    'Yogyakarta', 'Solo', 'Gresik', 'Sidoarjo', 'Blitar', 'Kediri', 'Mojokerto',
-    'Probolinggo', 'Pasuruan', 'Madiun', 'Banyuwangi', 'Jember', 'Lumajang',
-    'Malang', 'Kediri', 'Tulungagung', 'Trenggalek', 'Nganjuk', 'Magetan',
-    'Ponorogo', 'Pacitan', 'Bojonegoro', 'Tuban', 'Lamongan', 'Gresik',
-    'Bangkalan', 'Sampang', 'Pamekasan', 'Sumenep', 'Kudus', 'Pati', 'Rembang',
-    'Blora', 'Jepara', 'Demak', 'Semarang', 'Kendal', 'Batang', 'Pekalongan',
-    'Pemalang', 'Tegal', 'Brebes', 'Cilacap', 'Banyumas', 'Purbalingga', 'Banjarnegara',
-    'Kebumen', 'Purworejo', 'Wonosobo', 'Magelang', 'Temanggung', 'Semarang',
-    'Kendal', 'Batang', 'Pekalongan', 'Pemalang', 'Tegal', 'Brebes',
-    'Banten', 'Tangerang Selatan', 'Bekasi Barat', 'Bekasi Timur', 'Bekasi Utara',
-    'Bekasi Selatan', 'Bekasi Pusat', 'Jakarta Barat', 'Jakarta Timur',
-    'Jakarta Selatan', 'Jakarta Utara', 'Jakarta Pusat', 'Kota', 'Kabupaten'
+  // Strategy 1: Cari elemen dengan class/attribute spesifik lokasi
+  const locationSelectors = [
+    '[class*="location"]',
+    '[class*="shop-location"]',
+    '[class*="seller-location"]',
+    '[data-sqe="shop_location"]',
+    '.shop-location',
+    '.seller-location',
   ];
 
-  // Cari di seluruh text element
-  const allElements = Array.from(element.querySelectorAll('*'));
-  for (const el of allElements) {
-    const text = el.textContent?.trim() || '';
+  for (const selector of locationSelectors) {
+    const locEl = element.querySelector(selector);
+    if (locEl) {
+      const locText = locEl.textContent?.trim() || '';
+      if (locText.length >= 3 && locText.length <= 50 &&
+          !locText.includes('Rp') &&
+          !locText.includes('Terjual') &&
+          !locText.includes('Beli')) {
+        shopLocation = locText;
+        console.log('[ShopeeMax] 📍 Location found via selector:', selector, '→', shopLocation);
+        break;
+      }
+    }
+  }
 
-    // Skip jika element terlalu besar atau kecil
-    if (text.length < 3 || text.length > 100) continue;
+  // Strategy 2: Cari text location dengan pattern kota Indonesia
+  if (shopLocation === 'Unknown') {
+    const locationKeywords = [
+      'Jakarta', 'Bandung', 'Surabaya', 'Medan', 'Bekasi', 'Tangerang', 'Depok',
+      'Semarang', 'Palembang', 'Makassar', 'South Tangerang', 'Batam', 'Bogor',
+      'Pekanbaru', 'Bandar Lampung', 'Malang', 'Padang', 'Denpasar', 'Samarinda',
+      'Tasikmalaya', 'Pontianak', 'Cimahi', 'Balikpapan', 'Jambi', 'Surakarta',
+      'Banjarmasin', 'Cirebon', 'Kupang', 'Magelang', 'Ambon', 'Manado',
+      'Yogyakarta', 'Solo', 'Gresik', 'Sidoarjo', 'Blitar', 'Kediri', 'Mojokerto',
+      'Probolinggo', 'Pasuruan', 'Madiun', 'Banyuwangi', 'Jember', 'Lumajang',
+      'Kediri', 'Tulungagung', 'Trenggalek', 'Nganjuk', 'Magetan',
+      'Ponorogo', 'Pacitan', 'Bojonegoro', 'Tuban', 'Lamongan',
+      'Bangkalan', 'Sampang', 'Pamekasan', 'Sumenep', 'Kudus', 'Pati', 'Rembang',
+      'Blora', 'Jepara', 'Demak', 'Kendal', 'Batang', 'Pekalongan',
+      'Pemalang', 'Tegal', 'Brebes', 'Cilacap', 'Banyumas', 'Purbalingga', 'Banjarnegara',
+      'Kebumen', 'Purworejo', 'Wonosobo', 'Temanggung',
+      'Banten', 'Tangerang Selatan', 'Bekasi Barat', 'Bekasi Timur', 'Bekasi Utara',
+      'Bekasi Selatan', 'Bekasi Pusat', 'Jakarta Barat', 'Jakarta Timur',
+      'Jakarta Selatan', 'Jakarta Utara', 'Jakarta Pusat',
+      'Kab.', 'Kota', 'Jawa', 'Sumatera', 'Kalimantan', 'Sulawesi'
+    ];
 
-    // Hapus pattern estimasi pengiriman (contoh: "3-11 HariKab. Tangerang" → "Kab. Tangerang")
-    let cleanText = text
-      .replace(/\d+\s*-\s*\d+\s*hari/gi, '') // Hapus "3-11 Hari"
-      .replace(/\d+\s*-\s*\d+\s*Hari/gi, '') // Hapus "3-11 Hari"
-      .replace(/\d+\s*hari/gi, '') // Hapus "3 hari"
-      .replace(/\d+\s*Hari/gi, '') // Hapus "3 Hari"
-      .replace(/\d+H/gi, '') // Hapus "3H"
-      .trim();
+    // Cari di seluruh text element
+    const allElements = Array.from(element.querySelectorAll('*'));
+    for (const el of allElements) {
+      const text = el.textContent?.trim() || '';
 
-    // Cek apakah text mengandung nama kota
-    for (const city of locationKeywords) {
-      if (cleanText.toLowerCase().includes(city.toLowerCase()) &&
-          !cleanText.includes('Rp') &&
-          !cleanText.includes('Terjual') &&
-          !cleanText.includes('Beli') &&
-          !cleanText.includes('RB+') &&
-          cleanText.length < 50) {
+      // Skip jika element terlalu besar atau kecil
+      if (text.length < 3 || text.length > 100) continue;
 
-        // Extract location name bersih
-        let location = cleanText.trim();
-        // Hapus prefix/suffix umum
-        location = location.replace(/^(Dari|Dikirim|Ke|Kota|Kabupaten)\s*/i, '');
-        location = location.replace(/\s*(Dari|Dikirim|Ke)$/i, '');
+      // Hapus pattern estimasi pengiriman
+      let cleanText = text
+        .replace(/\d+\s*-\s*\d+\s*hari/gi, '')
+        .replace(/\d+\s*-\s*\d+\s*Hari/gi, '')
+        .replace(/\d+\s*hari/gi, '')
+        .replace(/\d+\s*Hari/gi, '')
+        .replace(/\d+H/gi, '')
+        .replace(/\d+\s*RB\+/gi, '')
+        .trim();
 
-        if (location.length >= 3 && location.length <= 50) {
-          shopLocation = location;
-          console.log('[ShopeeMax] 📍 Location found:', shopLocation, '(cleaned from:', text, ')');
-          break;
+      // Cek apakah text mengandung nama kota
+      for (const city of locationKeywords) {
+        if (cleanText.toLowerCase().includes(city.toLowerCase()) &&
+            !cleanText.includes('Rp') &&
+            !cleanText.includes('Terjual') &&
+            !cleanText.includes('Beli') &&
+            cleanText.length < 50) {
+
+          // Extract location name bersih
+          let location = cleanText.trim();
+          location = location.replace(/^(Dari|Dikirim|Ke|Kota|Kabupaten)\s*/i, '');
+          location = location.replace(/\s*(Dari|Dikirim|Ke)$/i, '');
+
+          if (location.length >= 3 && location.length <= 50) {
+            shopLocation = location;
+            console.log('[ShopeeMax] 📍 Location found:', shopLocation, '(from:', text, ')');
+            break;
+          }
+        }
+      }
+      if (shopLocation !== 'Unknown') break;
+    }
+  }
+
+  // Strategy 3: Coba dari API data jika ada
+  if (shopLocation === 'Unknown' && link) {
+    const linkMatch = link.match(/-i\.(\d+)\.(\d+)/);
+    if (linkMatch) {
+      const shopid = linkMatch[1];
+      const itemid = linkMatch[2];
+      const detailKey = `${itemid}-${shopid}`;
+
+      if (capturedProductDetails && capturedProductDetails.has(detailKey)) {
+        const detail = capturedProductDetails.get(detailKey);
+
+        // Cek apakah ada data shop location di API response
+        if (detail.shop_location) {
+          shopLocation = detail.shop_location;
+          console.log('[ShopeeMax] 📍 Location from API:', shopLocation);
+        } else if (detail.shop_name) {
+          // Extract kota dari shop name jika ada
+          const shopName = detail.shop_name;
+          for (const city of locationKeywords) {
+            if (shopName.toLowerCase().includes(city.toLowerCase())) {
+              shopLocation = `${city} (dari nama toko)`;
+              console.log('[ShopeeMax] 📍 Location extracted from shop name:', shopLocation);
+              break;
+            }
+          }
         }
       }
     }
-    if (shopLocation !== 'Unknown') break;
   }
 
   // Extract review count

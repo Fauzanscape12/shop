@@ -21,7 +21,7 @@ export const config: PlasmoCSConfig = {
     'https://shopee.co.id/all_categories*'
   ],
   all_frames: false,
-  run_at: "document_start", // CRITICAL: Run BEFORE page loads!
+  run_at: "document_idle", // Run AFTER DOM is ready
 };
 
 interface ProductData {

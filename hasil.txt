@@ -1,0 +1,1380 @@
+[ShopeeMax] 🔌 Setting up early network interception at document_start...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Early network interception setup COMPLETE!
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 🔍 Debug: capturedAPIProducts exposed to window.capturedAPIProducts
+lockdown-install.js:1 SES Removing unpermitted intrinsics
+SearchPageAnalytics.ad4a8acb.js:25 [ShopeeMax] 🔍 Page type: category
+SearchPageAnalytics.ad4a8acb.js:25 [ShopeeMax] 🔍 Keyword/Category: Sepatu Pria cat.11042985
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 🌐 Setting up network interception...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Network interception setup complete!
+6Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: <URL>
+inject-network-interceptor.f9903295.js:1 [ShopeeMax] 🔌 Early network interceptor loaded
+ProductAnalysis.ae66396b.js:288 🚀 ShopeeMax Analytics Enhanced Extension Loaded!
+ProductAnalysis.ae66396b.js:17 🎯 ShopeeMax: Enhanced component mounting...
+entry-modules.a18ad5c937301567.2023.js:55 MiniChat Build Time:  Tue Mar 17 2026 17:24:49 GMT+0800 (Singapore Standard Time)
+SearchPageAnalytics.ad4a8acb.js:26 [ShopeeMax] ⏰ Initial scrape after delay...
+SearchPageAnalytics.ad4a8acb.js:26 [ShopeeMax] ⚠️ No API products yet. This might be normal if page just loaded.
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+setTimeout
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+o2 @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+uL @ SearchPageAnalytics.ad4a8acb.js:17
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:17
+T @ SearchPageAnalytics.ad4a8acb.js:17
+SearchPageAnalytics.ad4a8acb.js:26 [ShopeeMax] 💡 Try scrolling down to trigger API calls
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+setTimeout
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+o2 @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+uL @ SearchPageAnalytics.ad4a8acb.js:17
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:17
+T @ SearchPageAnalytics.ad4a8acb.js:17
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 🔄 Starting HYBRID scraping...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ⚠️ No API products captured. Network interception may not be working.
+v @ SearchPageAnalytics.ad4a8acb.js:17
+n @ SearchPageAnalytics.ad4a8acb.js:26
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+setTimeout
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+o2 @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+uL @ SearchPageAnalytics.ad4a8acb.js:17
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:17
+T @ SearchPageAnalytics.ad4a8acb.js:17
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💡 Try: Scroll down more, refresh page, or check if Shopee changed API
+v @ SearchPageAnalytics.ad4a8acb.js:17
+n @ SearchPageAnalytics.ad4a8acb.js:26
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+setTimeout
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+o2 @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+uL @ SearchPageAnalytics.ad4a8acb.js:17
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:17
+T @ SearchPageAnalytics.ad4a8acb.js:17
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ⚠️ No API data available, falling back to DOM parsing...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 🤖 Starting Smart Product Detection...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ⚠️ Precise selectors failed, using fallback...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax]   Fallback found 0 candidates
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax]   Found 0 product candidates
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ❌ No product candidates found. DOM structure might have changed.
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ❌ CRITICAL: Both API and DOM scraping failed!
+v @ SearchPageAnalytics.ad4a8acb.js:17
+n @ SearchPageAnalytics.ad4a8acb.js:26
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+setTimeout
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+o2 @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+uL @ SearchPageAnalytics.ad4a8acb.js:17
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:17
+T @ SearchPageAnalytics.ad4a8acb.js:17
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💡 Troubleshooting:
+v @ SearchPageAnalytics.ad4a8acb.js:17
+n @ SearchPageAnalytics.ad4a8acb.js:26
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+setTimeout
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+o2 @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+uL @ SearchPageAnalytics.ad4a8acb.js:17
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:17
+T @ SearchPageAnalytics.ad4a8acb.js:17
+SearchPageAnalytics.ad4a8acb.js:17    1. Make sure page is fully loaded (scroll to bottom)
+v @ SearchPageAnalytics.ad4a8acb.js:17
+n @ SearchPageAnalytics.ad4a8acb.js:26
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+setTimeout
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+o2 @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+uL @ SearchPageAnalytics.ad4a8acb.js:17
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:17
+T @ SearchPageAnalytics.ad4a8acb.js:17
+SearchPageAnalytics.ad4a8acb.js:17    2. Check if Shopee structure has changed
+v @ SearchPageAnalytics.ad4a8acb.js:17
+n @ SearchPageAnalytics.ad4a8acb.js:26
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+setTimeout
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+o2 @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+uL @ SearchPageAnalytics.ad4a8acb.js:17
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:17
+T @ SearchPageAnalytics.ad4a8acb.js:17
+SearchPageAnalytics.ad4a8acb.js:17    3. Try refreshing the page
+v @ SearchPageAnalytics.ad4a8acb.js:17
+n @ SearchPageAnalytics.ad4a8acb.js:26
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+setTimeout
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+o2 @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+uL @ SearchPageAnalytics.ad4a8acb.js:17
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:17
+T @ SearchPageAnalytics.ad4a8acb.js:17
+SearchPageAnalytics.ad4a8acb.js:17    4. Check browser console for errors
+v @ SearchPageAnalytics.ad4a8acb.js:17
+n @ SearchPageAnalytics.ad4a8acb.js:26
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+setTimeout
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+o2 @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+iD @ SearchPageAnalytics.ad4a8acb.js:17
+iP @ SearchPageAnalytics.ad4a8acb.js:17
+uL @ SearchPageAnalytics.ad4a8acb.js:17
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:17
+T @ SearchPageAnalytics.ad4a8acb.js:17
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📈 Summary: {totalItems: 0, totalSales: 0, totalRevenue: 0, avgMonthlyRevenue: 0, revenue30Days: 0, …}
+SearchPageAnalytics.ad4a8acb.js:26 [ShopeeMax]   Data source: DOM
+SearchPageAnalytics.ad4a8acb.js:30 [ShopeeMax] ✅ Widget injected successfully!
+ProductAnalysis.ae66396b.js:17 🎯 ShopeeMax: Enhanced component mounting...
+entry-modules.a18ad5c937301567.2023.js:55 |-- 新加上报点上报阶段:  LOAD_RESOURCE , 耗时为: 0, 数据： {}
+entry-modules.a18ad5c937301567.2023.js:55 |-- 新加上报点上报阶段:  RENDER_HOME_PAGE , 耗时为: 0, 数据： {isSidebar: false}
+sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1 div
+SearchPageAnalytics.ad4a8acb.js:26 [ShopeeMax] 👁️ DOM changed, rescraping...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 🔄 Starting HYBRID scraping...
+sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1 [ShopeeMax] ⚠️ No API products captured. Network interception may not be working.
+v @ SearchPageAnalytics.ad4a8acb.js:17
+n @ SearchPageAnalytics.ad4a8acb.js:26
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+setTimeout
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+childList
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+p @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+Promise.then
+s @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+x @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+p @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+Promise.then
+s @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+eval @ VM694116:1
+eval @ VM694115:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+eval @ VM694116:1
+eval @ VM694115:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+h @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+i @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+Promise.then
+h @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+i @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+R @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+F @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ socket.93fcea06d6bae38ab683.js:2
+B @ socket.93fcea06d6bae38ab683.js:2
+s @ socket.93fcea06d6bae38ab683.js:2
+(anonymous) @ socket.93fcea06d6bae38ab683.js:2
+(anonymous) @ socket.93fcea06d6bae38ab683.js:2
+z @ socket.93fcea06d6bae38ab683.js:2
+W @ socket.93fcea06d6bae38ab683.js:2
+(anonymous) @ service.62ca95988f157a1e75f7.js:1
+A @ service.62ca95988f157a1e75f7.js:1
+s @ service.62ca95988f157a1e75f7.js:1
+(anonymous) @ service.62ca95988f157a1e75f7.js:1
+(anonymous) @ service.62ca95988f157a1e75f7.js:1
+(anonymous) @ service.62ca95988f157a1e75f7.js:1
+(anonymous) @ service.62ca95988f157a1e75f7.js:1
+A @ service.62ca95988f157a1e75f7.js:1
+s @ service.62ca95988f157a1e75f7.js:1
+(anonymous) @ service.62ca95988f157a1e75f7.js:1
+(anonymous) @ service.62ca95988f157a1e75f7.js:1
+Fe @ service.62ca95988f157a1e75f7.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+V @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+V @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+f @ base.b6a51faaafe538913c3f.js:1
+O.n.put @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+d @ base.b6a51faaafe538913c3f.js:1
+y @ base.b6a51faaafe538913c3f.js:1
+p @ base.b6a51faaafe538913c3f.js:1
+R.n.put @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+f @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+add @ base.b6a51faaafe538913c3f.js:1
+i.add @ base.b6a51faaafe538913c3f.js:1
+S @ base.b6a51faaafe538913c3f.js:1
+w @ base.b6a51faaafe538913c3f.js:1
+r @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+t @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+u @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+Promise.then
+t @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+u @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+(anonymous) @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+n @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+(anonymous) @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+w @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+_ @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+v @ base.b6a51faaafe538913c3f.js:1
+V @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+d @ base.b6a51faaafe538913c3f.js:1
+y @ base.b6a51faaafe538913c3f.js:1
+p @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+Promise.then
+k @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+V @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+d @ base.b6a51faaafe538913c3f.js:1
+y @ base.b6a51faaafe538913c3f.js:1
+p @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+Promise.then
+k @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+d @ base.b6a51faaafe538913c3f.js:1
+y @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+V @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+V @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+m @ base.b6a51faaafe538913c3f.js:1
+t.cont @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+Promise.then
+k @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+V @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+V @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+X @ base.b6a51faaafe538913c3f.js:1
+s.run @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+add @ base.b6a51faaafe538913c3f.js:1
+i.add @ base.b6a51faaafe538913c3f.js:1
+onModuleAdded @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+add @ base.b6a51faaafe538913c3f.js:1
+i.add @ base.b6a51faaafe538913c3f.js:1
+S @ base.b6a51faaafe538913c3f.js:1
+t.createStore @ base.b6a51faaafe538913c3f.js:1
+44900 @ app.efab97e8ad27ea6fea0d.js:1
+d @ runtime.57015cc92be2bb5fd2fb.js:1
+63407 @ app.efab97e8ad27ea6fea0d.js:1
+d @ runtime.57015cc92be2bb5fd2fb.js:1
+t @ app.efab97e8ad27ea6fea0d.js:1
+(anonymous) @ app.efab97e8ad27ea6fea0d.js:1
+d.O @ runtime.57015cc92be2bb5fd2fb.js:1
+(anonymous) @ app.efab97e8ad27ea6fea0d.js:1
+t @ runtime.57015cc92be2bb5fd2fb.js:1
+(anonymous) @ app.efab97e8ad27ea6fea0d.js:1
+PendingScript
+createAssetScriptTags @ minichat.js?_=29562777:1
+(anonymous) @ minichat.js?_=29562777:1
+PendingScript
+(anonymous) @ bundle.530c90e671bc30af.2023.js:2
+setTimeout
+(anonymous) @ bundle.530c90e671bc30af.2023.js:2
+c @ bundle.530c90e671bc30af.2023.js:2
+(anonymous) @ bundle.530c90e671bc30af.2023.js:5
+await in (anonymous)
+(anonymous) @ bundle.530c90e671bc30af.2023.js:5
+Promise.then
+(anonymous) @ bundle.530c90e671bc30af.2023.js:4
+i.microfeA @ webpack-runtime.36f5e91cf46d81a7.2023.js:1
+59982 @ bundle.530c90e671bc30af.2023.js:4
+i @ webpack-runtime.36f5e91cf46d81a7.2023.js:1
+t @ bundle.530c90e671bc30af.2023.js:16
+(anonymous) @ bundle.530c90e671bc30af.2023.js:16
+i.O @ webpack-runtime.36f5e91cf46d81a7.2023.js:1
+(anonymous) @ bundle.530c90e671bc30af.2023.js:16
+o @ webpack-runtime.36f5e91cf46d81a7.2023.js:3
+(anonymous) @ bundle.530c90e671bc30af.2023.js:1
+PendingScript
+loadScripts @ Sepatu-Pria-cat.11042985?page=0&sortBy=sales:42
+(anonymous) @ Sepatu-Pria-cat.11042985?page=0&sortBy=sales:42
+sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1 [ShopeeMax] 💡 Try: Scroll down more, refresh page, or check if Shopee changed API
+v @ SearchPageAnalytics.ad4a8acb.js:17
+n @ SearchPageAnalytics.ad4a8acb.js:26
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+setTimeout
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+childList
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+p @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+Promise.then
+s @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+x @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+p @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+Promise.then
+s @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+eval @ VM694116:1
+eval @ VM694115:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+eval @ VM694116:1
+eval @ VM694115:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+ﱞ42 @ VM694109:1
+eval @ VM694108:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+o @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+h @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+i @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+Promise.then
+h @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+i @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+R @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+F @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ sandbox-indirect-eval-secure.9da278d2.28a211b89b275651db21.js:1
+(anonymous) @ socket.93fcea06d6bae38ab683.js:2
+B @ socket.93fcea06d6bae38ab683.js:2
+s @ socket.93fcea06d6bae38ab683.js:2
+(anonymous) @ socket.93fcea06d6bae38ab683.js:2
+(anonymous) @ socket.93fcea06d6bae38ab683.js:2
+z @ socket.93fcea06d6bae38ab683.js:2
+W @ socket.93fcea06d6bae38ab683.js:2
+(anonymous) @ service.62ca95988f157a1e75f7.js:1
+A @ service.62ca95988f157a1e75f7.js:1
+s @ service.62ca95988f157a1e75f7.js:1
+(anonymous) @ service.62ca95988f157a1e75f7.js:1
+(anonymous) @ service.62ca95988f157a1e75f7.js:1
+(anonymous) @ service.62ca95988f157a1e75f7.js:1
+(anonymous) @ service.62ca95988f157a1e75f7.js:1
+A @ service.62ca95988f157a1e75f7.js:1
+s @ service.62ca95988f157a1e75f7.js:1
+(anonymous) @ service.62ca95988f157a1e75f7.js:1
+(anonymous) @ service.62ca95988f157a1e75f7.js:1
+Fe @ service.62ca95988f157a1e75f7.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+V @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+V @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+f @ base.b6a51faaafe538913c3f.js:1
+O.n.put @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+d @ base.b6a51faaafe538913c3f.js:1
+y @ base.b6a51faaafe538913c3f.js:1
+p @ base.b6a51faaafe538913c3f.js:1
+R.n.put @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+f @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+add @ base.b6a51faaafe538913c3f.js:1
+i.add @ base.b6a51faaafe538913c3f.js:1
+S @ base.b6a51faaafe538913c3f.js:1
+w @ base.b6a51faaafe538913c3f.js:1
+r @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+t @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+u @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+Promise.then
+t @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+u @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+(anonymous) @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+n @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+(anonymous) @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+w @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+_ @ vendors.0bc0478e.4f4f3724f68d1581af5a.js:2
+v @ base.b6a51faaafe538913c3f.js:1
+V @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+d @ base.b6a51faaafe538913c3f.js:1
+y @ base.b6a51faaafe538913c3f.js:1
+p @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+Promise.then
+k @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+V @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+d @ base.b6a51faaafe538913c3f.js:1
+y @ base.b6a51faaafe538913c3f.js:1
+p @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+Promise.then
+k @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+d @ base.b6a51faaafe538913c3f.js:1
+y @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+V @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+V @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+m @ base.b6a51faaafe538913c3f.js:1
+t.cont @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+c @ base.b6a51faaafe538913c3f.js:1
+Promise.then
+k @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+V @ base.b6a51faaafe538913c3f.js:1
+j.<computed> @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+h @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+V @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+v @ base.b6a51faaafe538913c3f.js:1
+X @ base.b6a51faaafe538913c3f.js:1
+s.run @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+add @ base.b6a51faaafe538913c3f.js:1
+i.add @ base.b6a51faaafe538913c3f.js:1
+onModuleAdded @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+(anonymous) @ base.b6a51faaafe538913c3f.js:1
+add @ base.b6a51faaafe538913c3f.js:1
+i.add @ base.b6a51faaafe538913c3f.js:1
+S @ base.b6a51faaafe538913c3f.js:1
+t.createStore @ base.b6a51faaafe538913c3f.js:1
+44900 @ app.efab97e8ad27ea6fea0d.js:1
+d @ runtime.57015cc92be2bb5fd2fb.js:1
+63407 @ app.efab97e8ad27ea6fea0d.js:1
+d @ runtime.57015cc92be2bb5fd2fb.js:1
+t @ app.efab97e8ad27ea6fea0d.js:1
+(anonymous) @ app.efab97e8ad27ea6fea0d.js:1
+d.O @ runtime.57015cc92be2bb5fd2fb.js:1
+(anonymous) @ app.efab97e8ad27ea6fea0d.js:1
+t @ runtime.57015cc92be2bb5fd2fb.js:1
+(anonymous) @ app.efab97e8ad27ea6fea0d.js:1
+PendingScript
+createAssetScriptTags @ minichat.js?_=29562777:1
+(anonymous) @ minichat.js?_=29562777:1
+PendingScript
+(anonymous) @ bundle.530c90e671bc30af.2023.js:2
+setTimeout
+(anonymous) @ bundle.530c90e671bc30af.2023.js:2
+c @ bundle.530c90e671bc30af.2023.js:2
+(anonymous) @ bundle.530c90e671bc30af.2023.js:5
+await in (anonymous)
+(anonymous) @ bundle.530c90e671bc30af.2023.js:5
+Promise.then
+(anonymous) @ bundle.530c90e671bc30af.2023.js:4
+i.microfeA @ webpack-runtime.36f5e91cf46d81a7.2023.js:1
+59982 @ bundle.530c90e671bc30af.2023.js:4
+i @ webpack-runtime.36f5e91cf46d81a7.2023.js:1
+t @ bundle.530c90e671bc30af.2023.js:16
+(anonymous) @ bundle.530c90e671bc30af.2023.js:16
+i.O @ webpack-runtime.36f5e91cf46d81a7.2023.js:1
+(anonymous) @ bundle.530c90e671bc30af.2023.js:16
+o @ webpack-runtime.36f5e91cf46d81a7.2023.js:3
+(anonymous) @ bundle.530c90e671bc30af.2023.js:1
+PendingScript
+loadScripts @ Sepatu-Pria-cat.11042985?page=0&sortBy=sales:42
+(anonymous) @ Sepatu-Pria-cat.11042985?page=0&sortBy=sales:42
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ⚠️ No API data available, falling back to DOM parsing...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 🤖 Starting Smart Product Detection...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Using selector "[data-sqe="item"]": 60 items
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax]   Found 60 product candidates
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax]   15 candidates passed threshold (score >= 50)
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Freebies-Jibbitz...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4810 from pattern: 0004.81rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 3-7 HariKab. Tangerang
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Product 1: {title: 'Freebies-Jibbitz', price: 199000, shopLocation: '3-7 HariKab. Tangerang', score: 100, sold: 4810, …}
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: SANDAL SELOP ANDO GEMOY HITS /SANDAL SELOP ANDO GE...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4910 from pattern: 4.91rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Product 2: {title: 'SANDAL SELOP ANDO GEMOY HITS /', price: 55000, shopLocation: 'Unknown', score: 100, sold: 4910, …}
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Coolrain Sandal Pria Anti Slip Nyaman Unisex...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4710 from pattern: 4.71rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 2-6 HariKab. Tangerang
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Product 3: {title: 'Coolrain Sandal Pria Anti Slip', price: 29624, shopLocation: '2-6 HariKab. Tangerang', score: 100, sold: 4710, …}
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Paket 3 Pasang Kaos Kaki Pria Motif Kantor...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4810 from pattern: 4.81rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 3-7 HariKab. Bogor
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Sandal Ando Hawai Original Anti Slip Termurah...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4910 from pattern: 4.91rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 2-6 HariSemarang
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Sandal Slide Pria Distro Kasual Slip On Dewasa Ant...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4710 from pattern: 4.71rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 2-6 HariKab. Mojokerto
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Working Sneakers For You Sendal Japit Kasual R-01 ...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4710 from pattern: 4.71rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 2-6 HariKab. Mojokerto
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Sandal Slop Pria Hema EVA 39-44 5 Warna...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4710 from pattern: 4.71rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 3-7 HariKab. Tangerang
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Reward - Sandal Gunung Prm Pria Wanita Outsole Hit...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4910 from pattern: 4.91rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 3-7 HariKab. Tangerang
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Sepatu Sendal Pria Original 01/Sandal Selop Pria T...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4710 from pattern: 4.71rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 2-6 HariKab. Mojokerto
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Nasuku - Kaos Kaki Panjang Polos Oldschool Pria Wa...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4910 from pattern: 4.91rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 3-7 HariBandung
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Sandal Jepit Pria Distro Beli 1 Gratis 1 Nyaman...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4510 from pattern: 4.51rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 2-6 HariBogor
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Simplycist - Foam Shoee Cleaner - Pembersih Sepatu...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4910 from pattern: 4.91rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 3-7 HariTangerang Selatan
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Trixbee Sandal Distro Pria Terbaru Sandal Japit Be...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4710 from pattern: 4.71rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 2-6 HariKab. Mojokerto
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Kaos Kaki Tribal Batik Skate 4 Layer Anti Bau...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4810 from pattern: 4.81rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 3-7 HariBandung
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax]   Successfully extracted 15 unique products
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📈 Summary: {totalItems: 0, totalSales: 0, totalRevenue: 0, avgMonthlyRevenue: 0, revenue30Days: 0, …}
+SearchPageAnalytics.ad4a8acb.js:26 [ShopeeMax]   Data source: DOM
+SearchPageAnalytics.ad4a8acb.js:26 [ShopeeMax] 👁️ DOM changed, rescraping...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 🔄 Starting HYBRID scraping...
+18.3.1.js:1 [ShopeeMax] ⚠️ No API products captured. Network interception may not be working.
+v @ SearchPageAnalytics.ad4a8acb.js:17
+n @ SearchPageAnalytics.ad4a8acb.js:26
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+setTimeout
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+childList
+ii @ 18.3.1.js:1
+ii @ 18.3.1.js:1
+gi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+18.3.1.js:1 [ShopeeMax] 💡 Try: Scroll down more, refresh page, or check if Shopee changed API
+v @ SearchPageAnalytics.ad4a8acb.js:17
+n @ SearchPageAnalytics.ad4a8acb.js:26
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+setTimeout
+(anonymous) @ SearchPageAnalytics.ad4a8acb.js:26
+childList
+ii @ 18.3.1.js:1
+ii @ 18.3.1.js:1
+gi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+hi @ 18.3.1.js:1
+mi @ 18.3.1.js:1
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ⚠️ No API data available, falling back to DOM parsing...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 🤖 Starting Smart Product Detection...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Using selector "[data-sqe="item"]": 60 items
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax]   Found 60 product candidates
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax]   15 candidates passed threshold (score >= 50)
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Freebies-Jibbitz...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4810 from pattern: 0004.81rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 3-7 HariKab. Tangerang
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Product 1: {title: 'Freebies-Jibbitz', price: 199000, shopLocation: '3-7 HariKab. Tangerang', score: 100, sold: 4810, …}
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: SANDAL SELOP ANDO GEMOY HITS /SANDAL SELOP ANDO GE...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4910 from pattern: 4.91rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Product 2: {title: 'SANDAL SELOP ANDO GEMOY HITS /', price: 55000, shopLocation: 'Unknown', score: 100, sold: 4910, …}
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Coolrain Sandal Pria Anti Slip Nyaman Unisex...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4710 from pattern: 4.71rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 2-6 HariKab. Tangerang
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Product 3: {title: 'Coolrain Sandal Pria Anti Slip', price: 29624, shopLocation: '2-6 HariKab. Tangerang', score: 100, sold: 4710, …}
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Paket 3 Pasang Kaos Kaki Pria Motif Kantor...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4810 from pattern: 4.81rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 3-7 HariKab. Bogor
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Sandal Ando Hawai Original Anti Slip Termurah...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4910 from pattern: 4.91rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 2-6 HariSemarang
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Sandal Slide Pria Distro Kasual Slip On Dewasa Ant...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4710 from pattern: 4.71rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 2-6 HariKab. Mojokerto
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Working Sneakers For You Sendal Japit Kasual R-01 ...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4710 from pattern: 4.71rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 2-6 HariKab. Mojokerto
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Sandal Slop Pria Hema EVA 39-44 5 Warna...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4710 from pattern: 4.71rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 3-7 HariKab. Tangerang
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Reward - Sandal Gunung Prm Pria Wanita Outsole Hit...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4910 from pattern: 4.91rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 3-7 HariKab. Tangerang
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Sepatu Sendal Pria Original 01/Sandal Selop Pria T...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4710 from pattern: 4.71rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 2-6 HariKab. Mojokerto
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Nasuku - Kaos Kaki Panjang Polos Oldschool Pria Wa...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4910 from pattern: 4.91rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 3-7 HariBandung
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Sandal Jepit Pria Distro Beli 1 Gratis 1 Nyaman...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4510 from pattern: 4.51rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 2-6 HariBogor
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Simplycist - Foam Shoee Cleaner - Pembersih Sepatu...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4910 from pattern: 4.91rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 3-7 HariTangerang Selatan
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Trixbee Sandal Distro Pria Terbaru Sandal Japit Be...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4710 from pattern: 4.71rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 2-6 HariKab. Mojokerto
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📝 Title extracted: Kaos Kaki Tribal Batik Skate 4 Layer Anti Bau...
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] ✅ Sold (old format): 4810 from pattern: 4.81rb+
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📍 Location found: 3-7 HariBandung
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 💰 Ad detected via selector: [class*="ad"]
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax]   Successfully extracted 15 unique products
+SearchPageAnalytics.ad4a8acb.js:17 [ShopeeMax] 📈 Summary: {totalItems: 0, totalSales: 0, totalRevenue: 0, avgMonthlyRevenue: 0, revenue30Days: 0, …}
+SearchPageAnalytics.ad4a8acb.js:26 [ShopeeMax]   Data source: DOM
+3686f1e3df419698.worker.js:1 Loading the script 'https://deo.shopeemobile.com/shopee/shopee-pcmall-live-sg/assets/503.3686f1e3df419698.worker.js' violates the following Content Security Policy directive: "script-src 'self' translate.googleapis.com translate.google.com www.google-analytics.com static.mcc.miui.com connect.facebook.net shopee.sg images.uc.cn g.alicdn.com blob:". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The policy is report-only, so the violation has been logged but no further action has been taken.
+3686f1e3df419698.worker.js:1 Loading the script 'https://deo.shopeemobile.com/shopee/shopee-pcmall-live-sg/assets/503.3686f1e3df419698.worker.js' violates the following Content Security Policy directive: "script-src 'self' translate.googleapis.com translate.google.com www.google-analytics.com static.mcc.miui.com connect.facebook.net shopee.sg images.uc.cn g.alicdn.com blob:". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The policy is report-only, so the violation has been logged but no further action has been taken.
+3686f1e3df419698.worker.js:1 Loading the script 'https://deo.shopeemobile.com/shopee/shopee-pcmall-live-sg/categoryfe/6d6b4f6d1cc43b5e104f.2023.tr.js' violates the following Content Security Policy directive: "script-src 'self' translate.googleapis.com translate.google.com www.google-analytics.com static.mcc.miui.com connect.facebook.net shopee.sg images.uc.cn g.alicdn.com blob:". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The policy is report-only, so the violation has been logged but no further action has been taken.
+3686f1e3df419698.worker.js:1 Loading the script 'https://deo.shopeemobile.com/shopee/shopee-pcmall-live-sg/categoryfe/6d6b4f6d1cc43b5e104f.2023.tr.js' violates the following Content Security Policy directive: "script-src 'self' translate.googleapis.com translate.google.com www.google-analytics.com static.mcc.miui.com connect.facebook.net shopee.sg images.uc.cn g.alicdn.com blob:". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The policy is report-only, so the violation has been logged but no further action has been taken.
+3686f1e3df419698.worker.js:1 Error converting v2 event to v3 event {error: "TypeError: Cannot destructure property 'shopid' of 'a' as it is undefined.", errorObj: TypeError: Cannot destructure property 'shopid' of 'a' as it is undefined.
+    at https://deo.shope…, v2Event: {…}, tag: {…}}

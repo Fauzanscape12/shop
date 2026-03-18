@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopeeMax Scraper Simulation Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-2xl font-bold mb-4">🧪 ShopeeMax Scraper Simulation</h1>
+
+        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <svg class="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm text-yellow-700">
+                        <strong>Penting:</strong> Shopee menggunakan JavaScript untuk render produk.
+                        Server-side HTML kosong. Extension bekerja di browser setelah JavaScript render.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-md mb-6">
+            <h2 class="text-lg font-semibold mb-3">Test dengan Simulasi DOM Shopee:</h2>
+            <p class="text-gray-600 mb-4">Klik tombol di bawah untuk simulasi struktur produk Shopee (setelah JavaScript render)</p>
+            <button onclick="simulateShopeeDOM()" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold">
+                🎭 Simulasi DOM Shopee & Test Scraping
+            </button>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-md mb-6">
+            <h2 class="text-lg font-semibold mb-3">Atau Test Manual di Brave:</h2>
+            <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                <li>Buka Shopee di Brave: <code class="bg-gray-100 px-2 py-1 rounded">shopee.co.id/search?keyword=kondom</code></li>
+                <li>Tunggu page fully loaded (sampai produk muncul)</li>
+                <li>Buka DevTools: <code class="bg-gray-100 px-2 py-1 rounded">F12</code></li>
+                <li>Di Console, paste kode ini:</li>
+            </ol>
+            <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto text-sm"><code>// Test scraper langsung di Shopee
+console.log('[ShopeeMax] Starting test...');
+
+// Cari elemen produk
+const selectors = [
+  '.shopee-search-item-result__item',
+  '[data-sqe="item"]',
+  '.col-xs-2-4'
+];
+
+let found = 0;
+for (const sel of selectors) {
+  const elements = document.querySelectorAll(sel);
+  if (elements.length > 0) {
+    console.log(`✅ Found ${elements.length} elements with: ${sel}`);
+    found = elements.length;
+
+    // Test extract dari elemen pertama
+    if (elements[0]) {
+      const el = elements[0];
+      const text = el.textContent || '';
+      const priceMatch = text.match(/Rp\s*([\d.,]+)/);
+      console.log('  First element:', {
+        hasPrice: !!priceMatch,
+        price: priceMatch ? priceMatch[1] : null,
+        textLength: text.length,
+        className: el.className
+      });
+    }
+    break;
+  }
+}
+
+if (found === 0) {
+  console.log('❌ No product elements found!');
+  console.log('💡 Try inspecting a product card and check its class name');
+}</code></pre>
+        </div>
+
+        <div id="shopeeSimulation" class="hidden">
+            <!-- Simulasi struktur DOM Shopee -->
+            <div class="border-2 border-dashed border-gray-300 p-4 mb-4">
+                <h3 class="font-semibold mb-2">Simulasi DOM Shopee (after JS render):</h3>
+                <div class="col-xs-2-4 shopee-search-item-result__item">
+                    <div class="shopee-item-card">
+                        <a class="Wl9yJi" href="/product-1">
+                            <div class="relative z-0 w-full pt-full">
+                                <img src="https://via.placeholder.com/200" alt="Product 1">
+                            </div>
+                            <div class="p-2 flex-1 flex flex-col justify-between">
+                                <div class="whitespace-normal line-clamp-2 break-words min-w-0 min-h-[2.5rem] text-sm">
+                                    Kondom Sutra 003 2s - Super Tipis
+                                </div>
+                                <div class="flex justify-between items-center space-x-1">
+                                    <div class="truncate flex items-baseline">
+                                        <span class="font-medium mr-px text-xs">Rp</span>
+                                        <span class="truncate text-base/5 font-medium">19.900</span>
+                                    </div>
+                                    <div class="truncate text-xs min-h-4 flex-shrink-1">565 Terjual</div>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span>4.8</span>
+                                    <svg class="shopee-svg-icon icon-star-filled" viewBox="0 0 12 12">
+                                        <path d="M6 1.5l1.5 3 3.5.5-2.5 2 1 5.5-1.5L6 11l-3.5-1.5L1 8.5l2.5-2-3.5-.5 3.5-3L6 1.5z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-xs-2-4 shopee-search-item-result__item">
+                    <div class="shopee-item-card">
+                        <a class="Wl9yJi" href="/product-2">
+                            <div class="relative z-0 w-full pt-full">
+                                <img src="https://via.placeholder.com/200" alt="Product 2">
+                            </div>
+                            <div class="p-2 flex-1 flex flex-col justify-between">
+                                <div class="whitespace-normal line-clamp-2 break-words min-w-0 min-h-[2.5rem] text-sm">
+                                    Kondom Fiesta Fun Pack 6 Pcs
+                                </div>
+                                <div class="flex justify-between items-center space-x-1">
+                                    <div class="truncate flex items-baseline">
+                                        <span class="font-medium mr-px text-xs">Rp</span>
+                                        <span class="truncate text-base/5 font-medium">27.900</span>
+                                    </div>
+                                    <div class="truncate text-xs min-h-4 flex-shrink-1">449 Terjual</div>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span>4.7</span>
+                                    <svg class="shopee-svg-icon icon-star-filled" viewBox="0 0 12 12">
+                                        <path d="M6 1.5l1.5 3 3.5.5-2.5 2 1 5.5-1.5L6 11l-3.5-1.5L1 8.5l2.5-2-3.5-.5 3.5-3L6 1.5z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-xs-2-4 shopee-search-item-result__item">
+                    <div class="shopee-item-card">
+                        <a class="Wl9yJi" href="/product-3">
+                            <div class="relative z-0 w-full pt-full">
+                                <img src="https://via.placeholder.com/200" alt="Product 3">
+                            </div>
+                            <div class="p-2 flex-1 flex flex-col justify-between">
+                                <div class="whitespace-normal line-clamp-2 break-words min-w-0 min-h-[2.5rem] text-sm">
+                                    Kondom SUTRA Super Tipis Ultra Lembut
+                                </div>
+                                <div class="flex justify-between items-center space-x-1">
+                                    <div class="truncate flex items-baseline">
+                                        <span class="font-medium mr-px text-xs">Rp</span>
+                                        <span class="truncate text-base/5 font-medium">39.999</span>
+                                    </div>
+                                    <div class="truncate text-xs min-h-4 flex-shrink-1">10RB+ Terjual</div>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span>4.6</span>
+                                    <svg class="shopee-svg-icon icon-star-filled" viewBox="0 0 12 12">
+                                        <path d="M6 1.5l1.5 3 3.5.5-2.5 2 1 5.5-1.5L6 11l-3.5-1.5L1 8.5l2.5-2-3.5-.5 3.5-3L6 1.5z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="runScraperTest()" class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-semibold">
+                🧪 Jalankan Scraper Test
+            </button>
+        </div>
+
+        <div id="results" class="bg-white rounded-lg p-6 shadow-md">
+            <h2 class="text-lg font-semibold mb-3">Hasil:</h2>
+            <p class="text-gray-500 italic">Klik tombol di atas untuk menjalankan test...</p>
+        </div>
+    </div>
+
+    <script>
+        function simulateShopeeDOM() {
+            document.getElementById('shopeeSimulation').classList.remove('hidden');
+            alert('Simulasi DOM Shopee ditampilkan! Klik "Jalankan Scraper Test" untuk test scraping.');
+        }
+
+        function runScraperTest() {
+            const resultsDiv = document.getElementById('results');
+            const logs = [];
+
+            const log = (msg) => {
+                logs.push(msg);
+                console.log(msg);
+            };
+
+            log('🔄 Starting scraper test...');
+
+            // Test dengan selector yang sama dengan extension
+            const containerSelectors = [
+                '.shopee-search-item-result__item',
+                '[data-sqe="item"]',
+                '.col-xs-2-4',
+                '.shopee-item-card'
+            ];
+
+            let productElements = null;
+            let usedSelector = '';
+
+            for (const selector of containerSelectors) {
+                productElements = document.querySelectorAll(selector);
+                if (productElements && productElements.length > 0) {
+                    usedSelector = selector;
+                    log(`✅ Found ${productElements.length} elements with: ${selector}`);
+                    break;
+                }
+            }
+
+            if (!productElements || productElements.length === 0) {
+                log('❌ No product elements found!');
+                displayResults(logs, []);
+                return;
+            }
+
+            log(`📋 Processing ${productElements.length} elements...`);
+
+            // Scrape products
+            const products = [];
+            const elements = Array.from(productElements);
+
+            elements.forEach((element, index) => {
+                try {
+                    // Extract title
+                    let title = '';
+                    const titleSelectors = [
+                        '.shopee-item-card__text-title',
+                        '.Wl9yJi',
+                        '.DgQEPu',
+                        'a[class*="title"]'
+                    ];
+
+                    for (const sel of titleSelectors) {
+                        const el = element.querySelector(sel);
+                        if (el?.textContent) {
+                            title = el.textContent.trim();
+                            if (title.length > 10) break;
+                        }
+                    }
+
+                    // Extract price
+                    let price = 0;
+                    const priceText = element.textContent || '';
+                    const priceMatches = priceText.match(/Rp\s*([\d.,]+)\s*/);
+                    if (priceMatches) {
+                        const priceStr = priceMatches[1].replace(/\./g, '').replace(',', '.');
+                        price = parseFloat(priceStr) || 0;
+                    }
+
+                    // Extract sold
+                    let sold = 0;
+                    const soldText = element.textContent?.toLowerCase() || '';
+
+                    if (soldText.includes('rb')) {
+                        const match = soldText.match(/(\d+(?:\.\d+)?)\s*rb/);
+                        if (match) {
+                            sold = Math.round(parseFloat(match[1]) * 1000);
+                        }
+                    } else if (soldText.includes('++')) {
+                        const match = soldText.match(/(\d+)\+\+/);
+                        if (match) {
+                            sold = Math.round(parseFloat(match[1]) * 1000);
+                        }
+                    } else {
+                        const match = soldText.match(/(\d+)\s+terjual/);
+                        if (match) {
+                            sold = parseInt(match[1]);
+                        }
+                    }
+
+                    // Extract rating
+                    let rating = 0;
+                    const ratingMatch = priceText.match(/(\d\.\d)\s*[\*★]?/);
+                    if (ratingMatch) {
+                        rating = parseFloat(ratingMatch[1]);
+                    }
+
+                    // Validate
+                    if (price > 0 && title && title.length > 5) {
+                        products.push({
+                            id: index,
+                            title: title.substring(0, 50),
+                            price,
+                            sold,
+                            rating
+                        });
+
+                        log(`✅ Product ${products.length}: ${title.substring(0, 30)} | Rp${price.toLocaleString()} | ${sold} sales | ${rating}⭐`);
+                    }
+                } catch (err) {
+                    log(`❌ Error: ${err.message}`);
+                }
+            });
+
+            log(`📊 Successfully scraped ${products.length} products!`);
+
+            // Summary
+            const totalSales = products.reduce((sum, p) => sum + p.sold, 0);
+            const totalRevenue = products.reduce((sum, p) => sum + (p.price * p.sold), 0);
+            const avgRating = products.reduce((sum, p) => sum + p.rating, 0) / products.length;
+
+            log(`📈 Summary: ${products.length} items | ${totalSales.toLocaleString()} sales | Rp${totalRevenue.toLocaleString()} revenue | ${avgRating.toFixed(1)}⭐ avg`);
+
+            displayResults(logs, products);
+        }
+
+        function displayResults(logs, products) {
+            const resultsDiv = document.getElementById('results');
+
+            let html = '<div class="mb-6"><h3 class="font-semibold text-lg mb-2">📋 Logs:</h3><div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm max-h-60 overflow-y-auto">';
+            logs.forEach(log => {
+                html += `<div>${log}</div>`;
+            });
+            html += '</div></div>';
+
+            html += '<div><h3 class="font-semibold text-lg mb-2">📦 Produk:</h3>';
+
+            if (products.length === 0) {
+                html += '<p class="text-red-600">❌ Tidak ada produk yang berhasil di-scrape!</p>';
+            } else {
+                html += '<div class="overflow-x-auto"><table class="min-w-full bg-white border border-gray-300">';
+                html += '<thead class="bg-gray-50"><tr>';
+                html += '<th class="px-4 py-2 text-left border-b">#</th>';
+                html += '<th class="px-4 py-2 text-left border-b">Produk</th>';
+                html += '<th class="px-4 py-2 text-right border-b">Harga</th>';
+                html += '<th class="px-4 py-2 text-right border-b">Sales</th>';
+                html += '<th class="px-4 py-2 text-center border-b">Rating</th>';
+                html += '</tr></thead><tbody>';
+
+                products.forEach((p, i) => {
+                    html += '<tr class="hover:bg-gray-50">';
+                    html += `<td class="px-4 py-2 border-b">${i + 1}</td>`;
+                    html += `<td class="px-4 py-2 border-b">${p.title}</td>`;
+                    html += `<td class="px-4 py-2 border-b text-right">Rp${p.price.toLocaleString()}</td>`;
+                    html += `<td class="px-4 py-2 border-b text-right">${p.sold.toLocaleString()}</td>`;
+                    html += `<td class="px-4 py-2 border-b text-center">${p.rating}⭐</td>`;
+                    html += '</tr>';
+                });
+
+                html += '</tbody></table></div>';
+
+                // Summary
+                const totalSales = products.reduce((sum, p) => sum + p.sold, 0);
+                const totalRevenue = products.reduce((sum, p) => sum + (p.price * p.sold), 0);
+
+                html += '<div class="mt-4 p-4 bg-blue-50 rounded-lg">';
+                html += '<h4 class="font-semibold mb-2">📊 Summary:</h4>';
+                html += `<ul class="list-disc list-inside space-y-1">';
+                html += `<li>Total Item: <strong>${products.length}</strong></li>`;
+                html += `<li>Total Sales: <strong>${totalSales.toLocaleString()}</strong></li>`;
+                html += `<li>Total Revenue: <strong>Rp${totalRevenue.toLocaleString()}</strong></li>`;
+                html += `</ul></div>`;
+            }
+
+            html += '</div>';
+            resultsDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

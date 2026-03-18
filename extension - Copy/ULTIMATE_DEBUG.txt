@@ -1,0 +1,225 @@
+/**
+ * 🔥 ULTIMATE SHOPEE DOM ANALYZER
+ * Copy-paste ini ke Console (F12) di halaman Shopee
+ */
+
+(function() {
+  console.clear();
+  console.log('🔥 ULTIMATE SHOPEE ANALYZER');
+  console.log('='.repeat(80));
+
+  // 1. Cek semua link di halaman
+  console.log('\n\n🔗 STEP 1: SEMUA LINK DI HALAMAN');
+  const allLinks = document.querySelectorAll('a');
+  console.log(`Total links: ${allLinks.length}`);
+
+  const linkTypes = {
+    product: 0,
+    shop: 0,
+    other: 0,
+    search: 0
+  };
+
+  const sampleLinks = {
+    product: [],
+    shop: [],
+    other: []
+  };
+
+  allLinks.forEach(link => {
+    const href = link.getAttribute('href') || '';
+    if (href.includes('/product-')) {
+      linkTypes.product++;
+      if (sampleLinks.product.length < 5) sampleLinks.product.push(href);
+    } else if (href.includes('/shop/')) {
+      linkTypes.shop++;
+      if (sampleLinks.shop.length < 5) sampleLinks.shop.push(href);
+    } else if (href.includes('search')) {
+      linkTypes.search++;
+    } else {
+      linkTypes.other++;
+      if (sampleLinks.other.length < 5) sampleLinks.other.push(href);
+    }
+  });
+
+  console.log('\n📊 Link Types:');
+  console.log(`  Product links (/product-): ${linkTypes.product}`);
+  console.log(`  Shop links (/shop/): ${linkTypes.shop}`);
+  console.log(`  Search links: ${linkTypes.search}`);
+  console.log(`  Other links: ${linkTypes.other}`);
+
+  if (sampleLinks.product.length > 0) {
+    console.log('\n✅ Sample PRODUCT links:');
+    sampleLinks.product.forEach((l, i) => console.log(`  ${i+1}. ${l}`));
+  } else {
+    console.log('\n❌ TIDAK ADA link ke /product- !');
+  }
+
+  if (sampleLinks.shop.length > 0) {
+    console.log('\n📍 Sample SHOP links:');
+    sampleLinks.shop.forEach((l, i) => console.log(`  ${i+1}. ${l}`));
+  }
+
+  if (sampleLinks.other.length > 0) {
+    console.log('\n🔗 Sample OTHER links:');
+    sampleLinks.other.forEach((l, i) => console.log(`  ${i+1}. ${l}`));
+  }
+
+  // 2. Cari elemen dengan harga
+  console.log('\n\n💰 STEP 2: ELEMEN DENGAN HARGA (Rp)');
+  const elementsWithPrice = [];
+  const allElements = document.querySelectorAll('*');
+
+  allElements.forEach(el => {
+    const text = el.textContent || '';
+    if (text.includes('Rp') && text.length < 1000 && text.length > 10) {
+      const priceMatch = text.match(/Rp\s*([\d.,]+)/);
+      if (priceMatch) {
+        const hasImg = el.querySelector('img');
+        const hasLink = el.querySelector('a');
+        elementsWithPrice.push({
+          tag: el.tagName,
+          class: el.className?.substring(0, 50),
+          price: priceMatch[0],
+          hasImg: !!hasImg,
+          hasLink: !!hasLink,
+          text: text.substring(0, 100)
+        });
+      }
+    }
+  });
+
+  console.log(`✅ Found ${elementsWithPrice.length} elements with price`);
+
+  if (elementsWithPrice.length > 0) {
+    console.log('\nSample elements with price:');
+    elementsWithPrice.slice(0, 5).forEach((e, i) => {
+      console.log(`\n${i+1}. <${e.tag}>.${e.class}`);
+      console.log(`   Price: ${e.price}`);
+      console.log(`   Has Img: ${e.hasImg}, Has Link: ${e.hasLink}`);
+      console.log(`   Text: ${e.text}`);
+    });
+  }
+
+  // 3. Cari semua gambar
+  console.log('\n\n🖼️  STEP 3: SEMUA GAMBAR');
+  const allImages = document.querySelectorAll('img');
+  console.log(`Total images: ${allImages.length}`);
+
+  const imageSources = new Set<string>();
+  allImages.forEach(img => {
+    const src = img.src || img.getAttribute('data-src') || '';
+    if (src && !src.includes('data:image')) {
+      imageSources.add(src.substring(0, 80));
+    }
+  });
+
+  console.log(`\nSample image sources (${Math.min(10, imageSources.size)}):`);
+  let count = 0;
+  for (const src of imageSources) {
+    if (count++ >= 10) break;
+    console.log(`  ${count}. ${src}`);
+  }
+
+  // 4. Cek apakah konten dimuat dinamis
+  console.log('\n\n⚡ STEP 4: CEK KONTEN DINAMIS');
+  const bodyText = document.body.textContent || '';
+  const visibleText = bodyText.substring(0, 500);
+
+  console.log('Halaman URL:', window.location.href);
+  console.log('Page title:', document.title);
+  console.log('Body text preview:', visibleText);
+
+  // Cek apakah ada loading indicator
+  const hasLoading = document.querySelector('[class*="loading"], [class*="spinner"]');
+  console.log('Loading indicator present:', !!hasLoading);
+
+  // 5. Cari semua elemen yang mungkin produk
+  console.log('\n\n🎯 STEP 5: MENCARI KANDIDAT PRODUK (AGGRESSIVE)');
+  const candidates = [];
+
+  allElements.forEach(el => {
+    const text = el.textContent || '';
+    const hasPrice = /Rp\s*[\d.,]+/.test(text);
+    const imgs = el.querySelectorAll('img');
+    const links = el.querySelectorAll('a');
+
+    // Super loose criteria
+    if (hasPrice && imgs.length > 0 && links.length > 0 && text.length > 20 && text.length < 2000) {
+      const rect = el.getBoundingClientRect();
+      const style = window.getComputedStyle(el);
+
+      if (rect.width > 50 && rect.height > 50 && style.display !== 'none') {
+        candidates.push({
+          tag: el.tagName,
+          class: el.className?.substring(0, 50),
+          width: rect.width,
+          height: rect.height,
+          imgCount: imgs.length,
+          linkCount: links.length,
+          price: text.match(/Rp\s*([\d.,]+)/)?.[0],
+          text: text.substring(0, 150)
+        });
+      }
+    }
+  });
+
+  console.log(`✅ Found ${candidates.length} potential products`);
+
+  if (candidates.length > 0) {
+    console.log('\nTop 10 candidates:');
+    candidates.slice(0, 10).forEach((c, i) => {
+      console.log(`\n${i+1}. <${c.tag}>.${c.class}`);
+      console.log(`   Size: ${c.width}x${c.height}`);
+      console.log(`   Images: ${c.imgCount}, Links: ${c.linkCount}`);
+      console.log(`   Price: ${c.price}`);
+      console.log(`   Text: ${c.text}`);
+    });
+  }
+
+  // 6. Group by class name
+  console.log('\n\n📊 STEP 6: GROUPING BY CLASS NAME');
+  const classGroups = new Map();
+
+  candidates.forEach(c => {
+    const className = c.class || '(no class)';
+    if (!classGroups.has(className)) {
+      classGroups.set(className, []);
+    }
+    classGroups.get(className)!.push(c);
+  });
+
+  console.log(`\nFound ${classGroups.size} unique classes`);
+  console.log('\nTop classes by count:');
+  const sortedClasses = Array.from(classGroups.entries())
+    .sort((a, b) => b[1].length - a[1].length)
+    .slice(0, 10);
+
+  sortedClasses.forEach(([className, items], i) => {
+    console.log(`\n${i+1}. Class: ${className}`);
+    console.log(`   Count: ${items.length}`);
+    console.log(`   Sample: <${items[0].tag}>, size: ${items[0].width}x${items[0].height}`);
+  });
+
+  // Save results
+  window.__SHOPEE_ULTIMATE__ = {
+    totalElements: allElements.length,
+    totalLinks: allLinks.length,
+    linkTypes,
+    productLinksCount: linkTypes.product,
+    elementsWithPrice: elementsWithPrice.length,
+    candidatesCount: candidates.length,
+    candidates,
+    classGroups: Array.from(classGroups.entries()).map(([cls, items]) => ({
+      class: cls,
+      count: items.length
+    })),
+    timestamp: new Date().toISOString()
+  };
+
+  console.log('\n' + '='.repeat(80));
+  console.log('✅ ANALYSIS COMPLETE!');
+  console.log('💾 Results saved to: window.__SHOPEE_ULTIMATE__');
+  console.log('🔍 Access details: window.__SHOPEE_ULTIMATE__');
+  console.log('='.repeat(80));
+})();

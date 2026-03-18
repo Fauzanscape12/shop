@@ -1,0 +1,95 @@
+/**
+ * 💰 PRICE PARSING TEST
+ * Test script untuk verifikasi fix harga
+ */
+
+(function() {
+  console.clear();
+  console.log('💰 PRICE PARSING TEST');
+  console.log('='.repeat(80));
+
+  const testCases = [
+    {
+      text: 'Kondom Mirai 001 10 Pcs - Kondom Extra TipisRp50.0004.91RB+ Terjual',
+      expected: 50000
+    },
+    {
+      text: 'Rp21.900-61%Produk Baru4.9',
+      expected: 21900
+    },
+    {
+      text: 'Rp19.900566Terjual',
+      expected: 19900
+    },
+    {
+      text: 'Jual Rp1.500.000 gratis ongkir',
+      expected: 1500000
+    },
+    {
+      text: 'Hanya Rp99900',
+      expected: 99900
+    }
+  ];
+
+  console.log('\n📋 Test Cases:\n');
+
+  const parsePrice = (text) => {
+    let price = 0;
+
+    const pricePatterns = [
+      /Rp\s*([\d]+\.?\d{0,2})(?=[^\d.,]|$)/,
+      /Rp\s*([\d]{1,3}(?:\.\d{3})*(?:,\d{2})?)/,
+      /Rp\s*([\d]+)/
+    ];
+
+    for (const pattern of pricePatterns) {
+      const matches = text.match(new RegExp(pattern, 'g'));
+      if (matches) {
+        const prices = matches.map(m => {
+          const numMatch = m.match(/[\d.,]+/);
+          if (numMatch) {
+            const cleaned = numMatch[0].replace(/\./g, '').replace(',', '.');
+            const parsed = parseFloat(cleaned);
+            if (parsed >= 1000 && parsed <= 100000000) {
+              return parsed;
+            }
+          }
+          return 0;
+        }).filter(p => p > 0);
+
+        if (prices.length > 0) {
+          price = prices[0];
+          break;
+        }
+      }
+    }
+
+    return price;
+  };
+
+  let passed = 0;
+  let failed = 0;
+
+  testCases.forEach((test, i) => {
+    const result = parsePrice(test.text);
+    const status = result === test.expected ? '✅ PASS' : '❌ FAIL';
+
+    if (result === test.expected) {
+      passed++;
+    } else {
+      failed++;
+    }
+
+    console.log(`${i + 1}. ${status}`);
+    console.log(`   Input: ${test.text.substring(0, 60)}...`);
+    console.log(`   Expected: Rp${test.expected.toLocaleString('id-ID')}`);
+    console.log(`   Got:      Rp${result.toLocaleString('id-ID')}`);
+    console.log('');
+  });
+
+  console.log('='.repeat(80));
+  console.log(`📊 Results: ${passed} passed, ${failed} failed`);
+  console.log('='.repeat(80));
+
+  return { passed, failed, total: testCases.length };
+})();

@@ -45,6 +45,22 @@
     },
     {
       "matches": [
+        "https://shopee.co.id/*"
+      ],
+      "js": [
+        "static\\contents\\error-catcher.tsx"
+      ]
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "static\\contents\\auto-test.tsx"
+      ]
+    },
+    {
+      "matches": [
         "https://shopee.co.id/search*",
         "https://shopee.co.id/*-cat.*",
         "https://shopee.co.id/all_categories*"
@@ -53,7 +69,7 @@
         "static\\contents\\SearchPageAnalytics.tsx"
       ],
       "all_frames": false,
-      "run_at": "document_start"
+      "run_at": "document_idle"
     }
   ]
 }

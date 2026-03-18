@@ -1,0 +1,90 @@
+/**
+ * ⭐ RATING ZERO DEBUG
+ * Cari produk yang rating-nya 0 untuk lihat pola yang berbeda
+ */
+
+(function() {
+  console.clear();
+  console.log('⭐ RATING ZERO DEBUG');
+  console.log('='.repeat(80));
+
+  // Cari semua produk
+  const items = document.querySelectorAll('[data-sqe="item"]');
+  console.log(`\n✅ Found ${items.length} items\n`);
+
+  let ratingZeroCount = 0;
+  let ratingFoundCount = 0;
+
+  // Cek semua produk
+  Array.from(items).forEach((item, i) => {
+    const fullText = item.textContent;
+
+    // Extract rating dengan logic terbaru
+    const allDecimalMatches = fullText.match(/(\d\.\d+)/g);
+
+    let rating = 0;
+    if (allDecimalMatches) {
+      const validRatings = allDecimalMatches
+        .map(m => parseFloat(m))
+        .filter(r => r >= 1.0 && r <= 5.0);
+
+      if (validRatings.length > 0) {
+        rating = validRatings[validRatings.length - 1];
+      }
+    }
+
+    // Jika rating 0, tampilkan detail
+    if (rating === 0) {
+      ratingZeroCount++;
+
+      if (ratingZeroCount <= 5) { // Tampilkan max 5 kasus
+        console.log(`\n${'='.repeat(80)}`);
+        console.log(`ITEM ${i + 1} - RATING: 0 ❌`);
+        console.log('='.repeat(80));
+
+        console.log('\n📝 Full Text (first 400 chars):');
+        console.log(fullText.substring(0, 400));
+
+        console.log('\n🔍 All decimal matches:');
+        if (allDecimalMatches) {
+          allDecimalMatches.forEach((match, j) => {
+            const num = parseFloat(match);
+            const isValid = num >= 1.0 && num <= 5.0;
+            console.log(`  ${j + 1}. "${match}" → ${num} ${isValid ? '✅ Valid' : '❌ Invalid (out of range)'}`);
+          });
+        } else {
+          console.log('  ❌ No decimal matches found!');
+        }
+
+        console.log('\n🔍 Alternative patterns:');
+        // Cari pattern lain
+        const altPatterns = [
+          { name: 'Stars', regex: /[★☆]/g },
+          { name: 'Rating text', regex: /rating|bintang|star/gi },
+          { name: 'Digits only', regex: /\b[1-5]\b/g }
+        ];
+
+        altPatterns.forEach(({ name, regex }) => {
+          const matches = fullText.match(regex);
+          if (matches) {
+            console.log(`  ${name}:`, matches);
+          }
+        });
+
+        // Get product title
+        const titleEl = item.querySelector('a');
+        console.log('\n📦 Product:');
+        console.log('  Title:', titleEl?.textContent?.substring(0, 80));
+      }
+    } else {
+      ratingFoundCount++;
+    }
+  });
+
+  console.log('\n' + '='.repeat(80));
+  console.log(`📊 SUMMARY:`);
+  console.log(`  Total items: ${items.length}`);
+  console.log(`  Rating found: ${ratingFoundCount} (${Math.round(ratingFoundCount/items.length*100)}%)`);
+  console.log(`  Rating ZERO: ${ratingZeroCount} (${Math.round(ratingZeroCount/items.length*100)}%)`);
+  console.log('='.repeat(80));
+})();

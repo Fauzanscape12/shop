@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopeeMax Dashboard - Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-7xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-900 mb-4">
+            🚀 ShopeeMax Analytics - Test Page
+        </h1>
+
+        <div id="status" class="mb-4 p-4 bg-blue-50 rounded-lg">
+            <p class="text-blue-800">Memuat data dari backend...</p>
+        </div>
+
+        <div id="metrics" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <!-- Metrics will be loaded here -->
+        </div>
+
+        <div id="products" class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-bold mb-4">Top Products</h2>
+            <div id="products-list"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+
+        async function loadData() {
+            const statusDiv = document.getElementById('status');
+            const metricsDiv = document.getElementById('metrics');
+            const productsList = document.getElementById('products-list');
+
+            try {
+                statusDiv.innerHTML = '<p class="text-blue-800">Mengambil data...</p>';
+
+                const response = await fetch(`${API_URL}/api/v1/dashboard/summary`);
+                const data = await response.json();
+
+                // Update status
+                statusDiv.innerHTML = '<p class="text-green-800">✅ Data berhasil dimuat!</p>';
+
+                // Display metrics
+                const metrics = [
+                    { label: 'Total Item', value: data.total_items.toLocaleString('id-ID'), icon: '📦' },
+                    { label: 'Total Penjualan', value: data.total_sales.toLocaleString('id-ID'), icon: '🛒' },
+                    { label: 'Total Pendapatan', value: formatRupiah(data.total_revenue), icon: '💰' },
+                ];
+
+                metricsDiv.innerHTML = metrics.map(m => `
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-600">${m.label}</span>
+                            <span class="text-2xl">${m.icon}</span>
+                        </div>
+                        <div class="text-2xl font-bold text-gray-900">${m.value}</div>
+                    </div>
+                `).join('');
+
+                // Display products
+                productsList.innerHTML = data.top_performing_products.map((p, i) => `
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg mb-2">
+                        <div class="flex-1">
+                            <div class="font-medium text-gray-800">${p.title}</div>
+                            <div class="text-sm text-gray-600">
+                                ⭐ ${p.rating} • ${p.sales_count.toLocaleString('id-ID')} terjual • ${formatRupiah(p.price)}
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-purple-600">${p.trend_score.toFixed(1)}</div>
+                            <div class="text-xs text-gray-500">Trend Score</div>
+                        </div>
+                    </div>
+                `).join('');
+
+            } catch (error) {
+                statusDiv.innerHTML = `<p class="text-red-800">❌ Error: ${error.message}</p>`;
+                console.error('Error:', error);
+            }
+        }
+
+        function formatRupiah(amount) {
+            const num = parseFloat(amount);
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(num);
+        }
+
+        // Load data on page load
+        loadData();
+    </script>
+</body>
+</html>

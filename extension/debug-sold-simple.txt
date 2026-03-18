@@ -1,0 +1,79 @@
+/**
+ * 🔍 SOLD FIELD SIMPLE DEBUG
+ * Copy-paste ini ke Console (F12) di halaman Shopee
+ */
+
+(function() {
+  console.clear();
+  console.log('🔍 SOLD FIELD DEBUG');
+  console.log('='.repeat(80));
+
+  const items = document.querySelectorAll('[data-sqe="item"]');
+  console.log(`\n✅ Found ${items.length} items\n`);
+
+  // Sample 3 produk
+  for (let i = 0; i < Math.min(3, items.length); i++) {
+    const item = items[i];
+    const fullText = item.textContent;
+
+    console.log(`\n${'='.repeat(80)}`);
+    console.log(`ITEM ${i + 1}`);
+    console.log('='.repeat(80));
+
+    const titleEl = item.querySelector('a');
+    console.log('📦 Produk:', titleEl?.textContent?.substring(0, 60)?.trim());
+
+    console.log('\n🔍 Full text snippet (first 300 chars):');
+    console.log(fullText.substring(0, 300));
+
+    console.log('\n🔍 Pattern sold yang dicari:');
+
+    // Pattern 1: "10RB terjual"
+    const p1 = fullText.match(/(\d+(?:\.\d+)?)\s*(?:RB|ribu)\s*terjual/i);
+    console.log('  1. "10RB terjual":', p1 ? `✅ ${p1[0]}` : '❌ Tidak ada');
+
+    // Pattern 2: "terjual 10RB"
+    const p2 = fullText.match(/terjual\s*(\d+(?:\.\d+)?)(?:\s*(?:RB|ribu))?/i);
+    console.log('  2. "terjual 10RB":', p2 ? `✅ ${p2[0]}` : '❌ Tidak ada');
+
+    // Pattern 3: "10RB"
+    const p3 = fullText.match(/(\d+(?:\.\d+)?)\s*RB/i);
+    console.log('  3. "10RB":', p3 ? `✅ ${p3[0]}` : '❌ Tidak ada');
+
+    // Pattern 4: Cari semua angka dengan RB
+    const allRB = fullText.match(/\d+(?:\.\d+)?RB/gi);
+    console.log('  4. Semua pola RB:', allRB || '❌ Tidak ada');
+
+    // Pattern 5: Cari text "terjual"
+    const hasTerjual = fullText.toLowerCase().includes('terjual');
+    console.log('  5. Ada kata "terjual":', hasTerjual ? '✅ Ya' : '❌ Tidak');
+
+    if (hasTerjual) {
+      const idx = fullText.toLowerCase().indexOf('terjual');
+      const context = fullText.substring(Math.max(0, idx - 30), idx + 30);
+      console.log('     Context:', context);
+    }
+
+    // Pattern 6: Cari di span elements
+    console.log('\n🔍 Spans yang menarik:');
+    const spans = Array.from(item.querySelectorAll('span'));
+    const soldSpans = spans.filter(span => {
+      const t = span.textContent || '';
+      return /\d/.test(t) && (t.includes('RB') || t.includes('terjual') || t.includes('Terjual'));
+    });
+
+    if (soldSpans.length > 0) {
+      soldSpans.forEach((span, j) => {
+        console.log(`  ${j + 1}. "${span.textContent?.trim()}"`);
+      });
+    } else {
+      console.log('  ❌ Tidak ada span menarik');
+    }
+  }
+
+  console.log('\n' + '='.repeat(80));
+  console.log('📊 INSTRUKSI:');
+  console.log('1. Copy output ini dan paste ke Claude');
+  console.log('2. Atau screenshot dan kirim gambar');
+  console.log('='.repeat(80));
+})();

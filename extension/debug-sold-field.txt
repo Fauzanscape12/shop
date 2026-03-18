@@ -1,0 +1,140 @@
+/**
+ * 🔍 SOLD FIELD DEBUG - Investigasi Perubahan Struktur Shopee
+ * Cari bagaimana data "Terjual" sekarang ditampilkan
+ */
+
+(function() {
+  console.clear();
+  console.log('🔍 SOLD FIELD DEBUG');
+  console.log('='.repeat(80));
+
+  // Cari semua produk
+  const items = document.querySelectorAll('[data-sqe="item"]');
+  console.log(`\n✅ Found ${items.length} items\n`);
+
+  // Tampilkan max 5 produk untuk analisis
+  const sampleSize = Math.min(5, items.length);
+
+  for (let i = 0; i < sampleSize; i++) {
+    const item = items[i];
+    const fullText = item.textContent;
+
+    console.log(`\n${'='.repeat(80)}`);
+    console.log(`ITEM ${i + 1}`);
+    console.log('='.repeat(80));
+
+    // Get product title
+    const titleEl = item.querySelector('a');
+    console.log('\n📦 Product:');
+    console.log('  Title:', titleEl?.textContent?.substring(0, 80));
+
+    console.log('\n📝 Full Text (first 500 chars):');
+    console.log(fullText.substring(0, 500));
+
+    console.log('\n🔍 mencari pattern "Terjual":');
+
+    // Pattern 1: RB+ pattern (lama)
+    const rbMatches = fullText.match(/(\d+(?:\.\d+)?RB)\+/gi);
+    if (rbMatches) {
+      console.log('  ✅ RB+ pattern ditemukan:', rbMatches);
+    } else {
+      console.log('  ❌ Tidak ada RB+ pattern');
+    }
+
+    // Pattern 2: "Terjual" text
+    const terjualIndex = fullText.toLowerCase().indexOf('terjual');
+    if (terjualIndex > 0) {
+      const context = fullText.substring(Math.max(0, terjualIndex - 20), terjualIndex + 30);
+      console.log('  ✅ Text "Terjual" ditemukan!');
+      console.log('  Context:', context);
+
+      // Cari angka sebelum "Terjual"
+      const beforeTerjual = fullText.substring(Math.max(0, terjualIndex - 30), terjualIndex);
+      const numberMatch = beforeTerjual.match(/(\d+(?:\.\d+)?[RB]?)/i);
+      if (numberMatch) {
+        console.log('  Angka sebelum "Terjual":', numberMatch[1]);
+      }
+    } else {
+      console.log('  ❌ Text "Terjual" tidak ditemukan');
+    }
+
+    // Pattern 3: Cari semua angka dengan format khusus
+    console.log('\n🔍 Semua angka dengan pola menarik:');
+    const numberPatterns = [
+      { name: 'XRB+ (ribu)', regex: /(\d+(?:\.\d+)?)RB\+/gi },
+      { name: 'XRB (ribu tanpa +)', regex: /(\d+(?:\.\d+)?)RB/gi },
+      { name: 'Angka biasa', regex: /\b\d{1,4}\b/g },
+    ];
+
+    numberPatterns.forEach(({ name, regex }) => {
+      const matches = fullText.match(regex);
+      if (matches && matches.length > 0) {
+        // Deduplicate
+        const unique = [...new Set(matches)];
+        if (unique.length <= 5) {
+          console.log(`  ${name}:`, unique);
+        } else {
+          console.log(`  ${name}:`, unique.slice(0, 5), `... (${unique.length} total)`);
+        }
+      }
+    });
+
+    // Pattern 4: Cari element dengan class/text spesifik
+    console.log('\n🔍 Element analysis:');
+
+    // Cari semua span
+    const spans = Array.from(item.querySelectorAll('span'));
+    const soldSpans = spans.filter(span => {
+      const text = span.textContent || '';
+      return /terjual|rb\+/i.test(text);
+    });
+
+    if (soldSpans.length > 0) {
+      console.log('  ✅ Spans dengan "terjual" atau "RB+":', soldSpans.length);
+      soldSpans.forEach((span, j) => {
+        console.log(`    ${j + 1}. "${span.textContent.trim()}"`);
+        console.log(`       class: "${span.className}"`);
+      });
+    } else {
+      console.log('  ❌ Tidak ada span dengan "terjual" atau "RB+"');
+    }
+
+    // Pattern 5: Cari div dengan class tertentu
+    const allDivs = Array.from(item.querySelectorAll('div'));
+    const interestingDivs = allDivs.filter(div => {
+      const text = div.textContent || '';
+      return /terjual|rb\+/i.test(text) && text.length < 50;
+    });
+
+    if (interestingDivs.length > 0) {
+      console.log('  ✅ Divs menarik:', interestingDivs.length);
+      interestingDivs.forEach((div, j) => {
+        console.log(`    ${j + 1}. "${div.textContent.trim()}"`);
+        console.log(`       class: "${div.className}"`);
+      });
+    }
+
+    // Pattern 6: Cari data-sqe attributes
+    console.log('\n🔍 data-sqe attributes:');
+    const elementsWithSqe = item.querySelectorAll('[data-sqe]');
+    console.log(`  Total: ${elementsWithSqe.length}`);
+    Array.from(elementsWithSqe).forEach((el, j) => {
+      const attr = el.getAttribute('data-sqe');
+      const text = el.textContent?.trim().substring(0, 30);
+      if (j < 10) { // Max 10
+        console.log(`  ${j + 1}. data-sqe="${attr}" → "${text}"`);
+      }
+    });
+  }
+
+  console.log('\n' + '='.repeat(80));
+  console.log('📊 ANALYSIS SUMMARY');
+  console.log('='.repeat(80));
+  console.log('\n💡 Rekomendasi:');
+  console.log('1. Perhatikan pattern "Terjual" yang muncul di atas');
+  console.log('2. Cek apakah RB+ pattern masih digunakan');
+  console.log('3. Lihat apakah ada element span/div baru');
+  console.log('4. Cek data-sqe attributes yang relevan');
+  console.log('='.repeat(80));
+
+})();

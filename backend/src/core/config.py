@@ -29,9 +29,10 @@ class Settings(BaseSettings):
 
     @validator("DATABASE_URL")
     def validate_database_url(cls, v: str) -> str:
-        """Ensure database URL uses asyncpg"""
         if "postgresql://" in v and "+asyncpg" not in v:
             v = v.replace("postgresql://", "postgresql+asyncpg://")
+        if "sqlite://" in v and "+aiosqlite" not in v:
+            v = v.replace("sqlite://", "sqlite+aiosqlite://")
         return v
 
     # Redis

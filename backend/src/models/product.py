@@ -207,6 +207,50 @@ class SalesHistory(Base):
         return f"<SalesHistory(product_id={self.product_id}, sales={self.sales_count}, time={self.recorded_at})>"
 
 
+class TrackedKeyword(Base):
+    __tablename__ = "tracked_keywords"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    keyword = Column(String(500), nullable=False, unique=True, index=True)
+    last_scraped_at = Column(DateTime(timezone=True), nullable=True)
+    product_count = Column(Integer, default=0)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    keyword_products = relationship("KeywordProduct", back_populates="keyword_ref", cascade="all, delete-orphan")
+
+
+class KeywordProduct(Base):
+    __tablename__ = "keyword_products"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    keyword_id = Column(Integer, ForeignKey("tracked_keywords.id"), nullable=False, index=True)
+    product_id = Column(String(36), ForeignKey("products.id"), nullable=False, index=True)
+    position = Column(Integer, nullable=True)
+    is_ad = Column(Boolean, default=False)
+    captured_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    keyword_ref = relationship("TrackedKeyword", back_populates="keyword_products")
+    product = relationship("Product")
+
+    __table_args__ = (
+        Index('ix_keyword_products_kw_time', 'keyword_id', 'captured_at'),
+    )
+
+
+class TrackedShop(Base):
+    __tablename__ = "tracked_shops"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    shopid = Column(BigInteger, nullable=False, unique=True, index=True)
+    shop_name = Column(String(255), nullable=True)
+    shop_location = Column(String(255), nullable=True)
+    follower_count = Column(Integer, default=0)
+    product_count = Column(Integer, default=0)
+    rating = Column(Float, default=0.0)
+    last_scraped_at = Column(DateTime(timezone=True), nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
 class CrawlerJob(Base):
     """
     Crawler Job model - track crawler execution

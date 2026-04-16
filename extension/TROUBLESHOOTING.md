@@ -1,280 +1,246 @@
 # 🔧 Panduan Troubleshooting Extension ShopeeMax
 
-## 📋 STATUS TERKINI (MARET 2025):
+## Masalah: Judul Tidak Akurat & Rating 0
 
-### **Mode:** DOM Only (No API Interception)
-### **Status:** Working ✅
-### **Keterbatasan:** Review count, posting date, shop name tidak tersedia di halaman search
+### 📋 Langkah Diagnostik
 
----
-
-## 🚨 MASALAH UMUM & SOLUSI:
-
-### **Problem 1: Widget Tidak Muncul**
-
-**Symptoms:**
-- Widget tidak muncul di halaman Shopee
-- Halaman hanya menampilkan produk Shopee saja
-
-**Solutions:**
-1. **Cek URL** - Harus `/search?keyword=` atau `/cat.`
-   ```
-   ✅ https://shopee.co.id/search?keyword=sepatu
-   ✅ https://shopee.co.id/Sepatu-Pria-cat.11042985
-   ❌ https://shopee.co.id/product/... (gunakan ProductAnalysis.tsx)
-   ```
-
-2. **Reload Extension**
-   ```
-   chrome://extensions/ → ShopeeMax → Klik 🔄
-   ```
-
-3. **Refresh Halaman**
-   ```
-   Tekan F5 atau Ctrl+R
-   ```
-
-4. **Tunggu 4-5 Detik**
-   - DOM butuh waktu untuk load
-   - Widget muncul otomatis
-
-5. **Scroll Sedikit**
-   - Kadang perlu scroll ke bawah
-   - Widget akan muncul setelah iklan
-
----
-
-### **Problem 2: "Tidak Ada Produk Terdeteksi"**
-
-**Symptoms:**
-- Widget muncul tapi tulis "Tidak ada produk terdeteksi"
-- Console menunjukkan produk ter-scrape tapi widget kosong
-
-**Solutions:**
-1. **Cek Console (F12)**
-   ```
-   Harusnya ada log:
-   [ShopeeMax] ✅ Using selector "[data-sqe="item"]": XX valid items
-   [ShopeeMax] ✅ Successfully scraped XX products from DOM
-   ```
-
-2. **Jika "0 candidates found":**
-   - Scroll ke bawah untuk load produk
-   - Refresh halaman
-   - Cek apakah Shopee mengubah struktur DOM
-
----
-
-### **Problem 3: Review Count & Posting Date "N/A"**
-
-**Status:** **NORMAL - Bukan Bug!**
-
-**Penjelasan:**
+#### 1. **Reload Extension**
 ```
-⚠️ Review Count: N/A
-   Alasan: Shopee TIDAK menampilkan review count di halaman search/category
-   Lokasi: Hanya ada di halaman detail produk
-
-⚠️ Posting Date: N/A
-   Alasan: Shopee TIDAK menampilkan tanggal posting di halaman search/category
-   Lokasi: Hanya ada di halaman detail produk
-
-⚠️ Shop Name: Unknown Shop
-   Alasan: Shopee TIDAK menampilkan shop name di halaman search/category
-   Lokasi: Hanya ada di halaman detail produk
+1. Buka brave://extensions/ atau chrome://extensions/
+2. Cari "ShopeeMax" extension
+3. Klik icon Reload 🔄
+4. Refresh halaman Shopee
 ```
 
-**Ini adalah keterbatasan data dari Shopee, bukan bug extension.**
+#### 2. **Gunakan Debug Script**
 
-**Untuk mendapatkan data lengkap:**
-- Klik produk satu per satu (tidak praktis)
-- Atau gunakan API interception (kompleks, mudah diblokir Shopee)
+Script debugging tersedia di: `extension/debug-api-data.tsx`
 
----
-
-### **Problem 4: Lokasi Tidak Bersih**
-
-**Symptoms:**
+**Cara pakai:**
+```javascript
+// 1. Buka halaman Shopee (https://shopee.co.id/search?keyword=kabel data)
+// 2. Buka Console (F12)
+// 3. Copy-paste seluruh isi debug-api-data.tsx
+// 4. Tekan Enter
+// 5. Scroll ke bawah halaman untuk trigger API call
+// 6. Lihat output debugging
 ```
-"3-11 HariKab. Tangerang" → Kotor
+
+**Output yang diharapkan:**
+```
+✅ API Response detected!
+📊 Response structure: { hasData: true, hasItems: true, totalItems: 50 }
+
+📋 SAMPLE PRODUCTS (First 3):
+Product 1:
+  ID: 11742044646
+  Shop ID: 519486331
+  Name: Kabel Data Fast Charger 1 Meter Micro Usb / Type C - Original
+  Shop Name: TECHNOLOGY17
+  Rating: 4.582109352790676
+  Sold: 100000
+  ✅ All fields present
 ```
 
-**Sudah Diperbaiki! ✅**
-- Sekarang location cleaner akan menghapus "3-11 Hari"
-- Output: "Kab. Tangerang"
+#### 3. **Cek Console Logs Extension**
 
-**Jika masih kotor:**
-- Refresh halaman
-- Report pattern yang masih kotor
-
----
-
-### **Problem 5: Semua Produk Terdeteksi Iklan**
-
-**Symptoms:**
-- Status semua produk: "IKLAN"
-- Padahal sebagian organik
-
-**Sudah Diperbaiki! ✅**
-- Sekarang hanya produk dengan badge/signal iklan yang ditandai
-- Cek `[data-sqe="ad"]` attribute
-- Cek badge kecil (< 100px width)
-
-**Jika masih salah:**
-- Buka halaman produk Shopee
-- Inspect element iklan yang sebenarnya
-- Lihat pattern/signal yang dipakai Shopee
-
----
-
-## 🔍 DIAGNOSA LANJUT:
-
-### **Step 1: Cek Console Logs**
-
-Buka Console (F12) dan cari log:
+Buka Console (F12) saat extension berjalan, cari logs:
 
 **✅ Logs Normal:**
 ```
-[ShopeeMax] 🔌 DOM-only mode initialized
-[ShopeeMax] 🔍 Testing selector "[data-sqe="item"]": 60 elements
-[ShopeeMax] 📊 Filter result: 15 valid items
-[ShopeeMax] ✅ Using selector "[data-sqe="item"]": 15 valid items
-[ShopeeMax] 🔄 Starting DOM scraping...
-[ShopeeMax] ✅ Successfully scraped 15 products from DOM
-[ShopeeMax] 📈 Summary: { totalItems: 15, ... }
+[ShopeeMax] 🎯 API Response captured!
+[ShopeeMax] 📦 Product 1: {
+  title: "Kabel Data Fast Charger 1 Meter...",
+  shopName: "TECHNOLOGY17",
+  rating: 4.582109352790676,
+  ratingSource: "item_rating.rating_star",
+  sold: 100000,
+  price: 5294
+}
+[ShopeeMax] ✅ API extraction complete: 50 non-ad products
 ```
 
-**❌ Logs Error:**
+**⚠️ Masalah Ditemukan:**
 ```
-[ShopeeMax] ❌ No product candidates found
-[ShopeeMax] ❌ CRITICAL: DOM scraping failed!
+[ShopeeMax] ⚠️ DATA QUALITY ISSUES DETECTED:
+   - Missing shop name: 15/50
+   - Zero rating: 8/50
+   - Short title: 5/50
 ```
 
-### **Step 2: Cek Data yang Tersedia**
+**❌ API Gagal:**
+```
+[ShopeeMax] ⚠️ No API products captured
+[ShopeeMax] 💡 Try: Scroll down more, refresh page
+[ShopeeMax] ⚠️ No API data available, falling back to DOM parsing
+```
 
-Buka Console (F12) dan jalankan:
+---
+
+## 🔍 Analisis Masalah
+
+### Masalah 1: Judul Tidak Akurat
+
+**Kemungkinan Penyebab:**
+
+A. **Truncation di Title**
+```
+❌ Problem: Title dipotong di 100 karakter
+✅ Solution: Cek apakah title asli > 100 karakter
+```
+
+B. **Missing Title Field**
+```
+❌ Problem: apiProduct.name kosong/null
+✅ Solution: Fallback ke apiProduct.title atau construct manual
+```
+
+C. **DOM Parsing Fallback**
+```
+❌ Problem: API gagal, pakai DOM (kurang akurat)
+✅ Solution: Perbaiki network interception
+```
+
+**Diagnosa:**
+```javascript
+// Cek di console
+console.log('[DEBUG] Raw API Product:', capturedAPIProducts[0]);
+// Lihat apakah field 'name' ada dan lengkap
+```
+
+### Masalah 2: Rating 0
+
+**Kemungkinan Penyebab:**
+
+A. **Rating Memang 0 (Baru)**
+```
+✅ Normal: Produk baru memang belum punya rating
+```
+
+B. **Field rating_star Missing**
+```
+❌ Problem: item_rating.rating_star tidak ada
+✅ Solution: Cek struktur response API
+```
+
+C. **Wrong Data Path**
+```
+❌ Problem: Shopee mengubah struktur API
+✅ Solution: Update path ke rating field
+```
+
+**Diagnosa:**
+```javascript
+// Cek struktur rating
+console.log('[DEBUG] Rating structure:', capturedAPIProducts[0].item_rating);
+// Harusnya: { rating_star: 4.58, rating_count: [...] }
+```
+
+---
+
+## 🛠️ Solution Berdasarkan Masalah
+
+### Solution A: Jika API Response Berubah
+
+**Symptom:**
+- Debug script menampilkan struktur berbeda
+- Field `name`, `shop_name`, `rating_star` tidak ditemukan
+
+**Fix:**
+1. Jalankan debug script
+2. Lihat struktur response yang baru
+3. Update `SearchPageAnalytics.tsx` line ~194-280 (network interception)
+4. Update `SearchPageAnalytics.tsx` line ~295-380 (product conversion)
+
+### Solution B: Jika Network Interception Gagal
+
+**Symptom:**
+- Console menampilkan "No API products captured"
+- Extension menggunakan DOM fallback
+
+**Fix:**
+1. Pastikan scroll ke bawah untuk trigger API
+2. Cek apakah Shopee memblokir (lihat network tab di F12)
+3. Update URL matching pattern di line ~200
+4. Tambahkan delay lebih panjang untuk initial load
+
+### Solution C: Jika Data Parsing Salah
+
+**Symptom:**
+- API response ada (di debug script)
+- Tapi extension menampilkan data salah
+
+**Fix:**
+1. Bandingkan output debug script dengan extension logs
+2. Cek function `convertAPIProductToProductData` (line ~295)
+3. Tambahkan console.log untuk melihat data mentah vs hasil conversion
+4. Perbaiki field mapping yang salah
+
+---
+
+## 📊 Checklist Diagnosa
+
+Sebelum report issue, cek:
+
+- [ ] Extension sudah di-reload
+- [ ] Halaman Shopee sudah di-refresh
+- [ ] Sudah scroll ke bawah (minimal 2-3x)
+- [ ] Debug script sudah dijalankan
+- [ ] Console logs sudah dicapture (screenshot)
+- [ ] Network tab di F12 sudah dicek (ada request ke /api/v4/search?)
+- [ ] Data di network.txt sudah dicek (format sama?)
+
+---
+
+## 🚀 Quick Test
+
+Setelah perbaikan, test dengan:
+
+1. **Buka:** https://shopee.co.id/search?keyword=kabel data
+2. **Scroll:** Ke bawah sampai semua produk muncul
+3. **Buka:** Console (F12)
+4. **Cari:** Logs dengan prefix `[ShopeeMax]`
+5. **Verifikasi:**
+   - ✅ Shop name tidak "Unknown Shop"
+   - ✅ Rating tidak 0 (kecuali produk baru)
+   - ✅ Judul lengkap (> 10 karakter)
+   - ✅ Data source: "api" (bukan "dom")
+
+---
+
+## 📝 Contoh Output yang Benar
+
+```
+[ShopeeMax] 🔄 Starting HYBRID scraping...
+[ShopeeMax] 🎯 Using API data: 50 raw products
+[ShopeeMax] 📦 Product 1: {
+  id: "api-11742044646-519486331",
+  title: "Kabel Data Fast Charger 1 Meter Micro Usb / Type C - Original",
+  titleLength: 63,
+  shopName: "TECHNOLOGY17",
+  rating: 4.582109352790676,
+  ratingSource: "item_rating.rating_star",
+  sold: 100000,
+  price: 5294
+}
+[ShopeeMax] ✅ API extraction complete: 50 non-ad products
+[ShopeeMax] 📈 Summary: {
+  totalItems: 50,
+  totalSales: 1500000,
+  totalRevenue: 7500000000,
+  dataSource: "api"
+}
+```
+
+---
+
+## 💾 Export Data untuk Debugging
+
+Jika perlu report issue, export data:
 
 ```javascript
-// Cek produk yang ter-scrape
-// (Jalankan setelah widget muncul)
-
-// Cek table DOM
-console.log('Produk:', document.querySelectorAll('[data-sqe="item"]'));
-
-// Cek lokasi produk
-document.querySelectorAll('[data-sqe="item"]')[0].textContent
+// Jalankan di console setelah extension selesai scrape
+const products = capturedAPIProducts;
+console.log('EXPORTED DATA:', JSON.stringify(products, null, 2));
+// Copy output dan attach ke issue report
 ```
-
-### **Step 3: Debug Script**
-
-Jika masih bermasalah, jalankan debug script:
-
-**File:** `debug-product-details.js`
-**Cara pakai:**
-1. Buka halaman Shopee
-2. Buka Console (F12)
-3. Copy-paste isi debug script
-4. Lihat output
-5. Kirim output ke developer
-
----
-
-## 📊 DATA YANG TERSEDIA (LIMITATIONS):
-
-| Field | Status | Sumber | Catatan |
-|-------|--------|--------|---------|
-| **Title** | ✅ Available | DOM | Bersih dari harga/rating |
-| **Price** | ✅ Available | DOM | Format IDR |
-| **Sold** | ✅ Available | DOM | Historical total |
-| **Rating** | ✅ Available | DOM | 1-5 bintang |
-| **Image** | ✅ Available | DOM | URL Shopee CDN |
-| **Link** | ✅ Available | DOM | URL produk |
-| **Location** | ✅ Available | DOM | Kota/Kabupaten (cleaned) |
-| **Ad Status** | ✅ Available | DOM | Iklan/Organik (accurate) |
-| **Sales/Bulan** | ✅ Estimated | Calculation | Dari sold × rate |
-| **Review** | ❌ N/A | - | **Tidak ada di halaman search** |
-| **Posting Date** | ❌ N/A | - | **Tidak ada di halaman search** |
-| **Shop Name** | ❌ N/A | - | **Tidak ada di halaman search** |
-
----
-
-## 🛠️ SOLUTIONS (Jika Masalah Berlanjut):
-
-### **Jika Produk Tidak Terdeteksi:**
-
-1. **Cek Shopee Structure**
-   - Shopee mungkin mengubah class/selector
-   - Jalankan debug script
-   - Cari selector baru
-
-2. **Update Selector**
-   - Edit `SearchPageAnalytics.tsx`
-   - Cari bagian `findProductCandidates()`
-   - Tambah selector baru
-
-3. **Rebuild Extension**
-   ```bash
-   npm run build
-   ```
-
-### **Jika Format Data Berubah:**
-
-1. **Ekspor Data Shopee**
-   - Buka Network tab (F12)
-   - Cari request ke `/api/v4/search`
-   - Copy response JSON
-   - Simpan ke `network.txt`
-
-2. **Update Extraction Logic**
-   - Sesuaikan dengan struktur baru
-   - Test lagi
-
----
-
-## 📋 CHECKLIST SEBELUM REPORT ISSUE:
-
-- [ ] Extension sudah di-reload (chrome://extensions/)
-- [ ] Halaman sudah di-refresh (F5)
-- [ ] Sudah scroll ke bawah (2-3x)
-- [ ] URL yang benar (/search?keyword= atau /cat.)
-- [ ] Sudah tunggu 4-5 detik
-- [ ] Console logs sudah dicek (F12)
-- [ ] Debug script sudah dijalankan (jika perlu)
-- [ ] Screenshot sudah diambil
-
----
-
-## 💡 TIPS:
-
-1. **Selalu gunakan URL yang benar**
-   - Search page: `/search?keyword=xxx`
-   - Category page: `/cat.11042985`
-
-2. **Tunggu DOM load**
-   - Minimal 4-5 detik setelah refresh
-   - Scroll sedikit jika perlu
-
-3. **Cek Console logs**
-   - Banyak info debugging di console
-   - Prefix: `[ShopeeMax]`
-
-4. **Accept limitations**
-   - Review count = N/A (keterbatasan Shopee)
-   - Posting date = N/A (keterbatasan Shopee)
-   - Shop name = Unknown/Lokasi (keterbatasan Shopee)
-
----
-
-## 📞 SUPPORT:
-
-Jika masalah tetap ada:
-1. Baca `STATUS_TERKINI.md` untuk update terbaru
-2. Baca `PANDUAN_PENGGUNA.md` untuk panduan lengkap
-3. Jalankan debug script dan kirim output
-
----
-
-**Version:** DOM Only Mode (No API)
-**Last Update:** Maret 2025
-**Status:** Working ✅
-

@@ -1,7 +1,10 @@
 """
 Database Models
 """
-from src.models.product import Product, Shop, Category, SalesHistory, CrawlerJob
+from src.models.product import (
+    Product, Shop, Category, SalesHistory, CrawlerJob,
+    TrackedKeyword, KeywordProduct, TrackedShop,
+)
 
 __all__ = [
     "Product",
@@ -9,4 +12,7 @@ __all__ = [
     "Category",
     "SalesHistory",
     "CrawlerJob",
+    "TrackedKeyword",
+    "KeywordProduct",
+    "TrackedShop",
 ]

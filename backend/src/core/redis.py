@@ -48,45 +48,53 @@ class RedisCache:
         return f"{self.prefix}:{key}"
 
     async def get(self, key: str) -> Optional[str]:
-        """Get value from cache"""
-        client = await get_redis()
-        if not client:
+        try:
+            client = await get_redis()
+            if not client:
+                return None
+            return await client.get(self._make_key(key))
+        except Exception:
             return None
-        return await client.get(self._make_key(key))
 
-    async def set(
-        self, key: str, value: str, ttl: int = None
-    ) -> bool:
-        """Set value in cache"""
-        client = await get_redis()
-        if not client:
+    async def set(self, key: str, value: str, ttl: int = None) -> bool:
+        try:
+            client = await get_redis()
+            if not client:
+                return False
+            ttl = ttl or settings.REDIS_CACHE_TTL
+            await client.set(self._make_key(key), value, ex=ttl)
+            return True
+        except Exception:
             return False
-        ttl = ttl or settings.REDIS_CACHE_TTL
-        await client.set(self._make_key(key), value, ex=ttl)
-        return True
 
     async def delete(self, key: str) -> bool:
-        """Delete key from cache"""
-        client = await get_redis()
-        if not client:
+        try:
+            client = await get_redis()
+            if not client:
+                return False
+            await client.delete(self._make_key(key))
+            return True
+        except Exception:
             return False
-        await client.delete(self._make_key(key))
-        return True
 
     async def exists(self, key: str) -> bool:
-        """Check if key exists"""
-        client = await get_redis()
-        if not client:
+        try:
+            client = await get_redis()
+            if not client:
+                return False
+            return await client.exists(self._make_key(key)) > 0
+        except Exception:
             return False
-        return await client.exists(self._make_key(key)) > 0
 
     async def expire(self, key: str, ttl: int) -> bool:
-        """Set expiration for key"""
-        client = await get_redis()
-        if not client:
+        try:
+            client = await get_redis()
+            if not client:
+                return False
+            await client.expire(self._make_key(key), ttl)
+            return True
+        except Exception:
             return False
-        await client.expire(self._make_key(key), ttl)
-        return True
 
 
 # Cache instance

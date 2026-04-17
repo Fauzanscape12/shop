@@ -25,6 +25,7 @@ Extension (sensor)  →  POST /api/v1/products/enrich  →  Backend (otak)
 | File | Fungsi |
 |------|--------|
 | `extension/contents/SearchPageAnalytics.tsx` | Content script utama. Scraping, widget, modal, history, backend enrichment |
+| `extension/contents/ProductPageAnalytics.tsx` | PDP content script. Variant breakdown widget (harga, stok, terjual per variant) |
 | `extension/contents/inject-network-interceptor.ts` | Intercept Shopee API calls (fetch/XHR) di `document_start` |
 | `extension/background.ts` | Service worker. Interceptor injection, backend communication, enrichment relay |
 | `extension/contents/SearchPageAnalytics/designTokens.ts` | Design tokens (colors, spacing, fontSize) |
@@ -58,6 +59,7 @@ Extension (sensor)  →  POST /api/v1/products/enrich  →  Backend (otak)
 2. **Backend enrichment**: Products with sold=0 sent to `/enrich`, backend fetches via mobile API
 3. **DOM fallback**: `scrapeProductsFromDOM()` jika API data kosong
 4. **PDP cache**: Detail API responses cached for enrichment
+5. **PDP variant**: `fetchPDPData()` via `__shopeemaxFetch` (webpack hook) → `processPDPResponse()` → postMessage ke `ProductPageAnalytics.tsx`
 
 ## Shopee Data Sources
 - **Mobile API** (`mall.shopee.co.id`): Still returns full sold/rating data
@@ -75,8 +77,27 @@ Extension (sensor)  →  POST /api/v1/products/enrich  →  Backend (otak)
 - Redis: Cache + rate limiter via `REDIS_URL` env var
 - Backend URL in extension: `chrome.storage.local` → `backendUrl` key (default: `http://localhost:8000`)
 
+## Shopee PDP URL Formats
+Shopee punya 2 format URL PDP — KEDUA harus di-support:
+- `/Product-Name-i.{shopid}.{itemid}` (SEO format)
+- `/product/{shopid}/{itemid}` (direct format)
+
+## Shopee API Field Naming
+- **Search API**: `itemid`, `shopid` (tanpa underscore)
+- **PDP API** (`api/v4/pdp/get_pc`): `item_id`, `shop_id` (dengan underscore)
+- Selalu resolve kedua variant: `item.itemid || item.item_id`
+
+## Cross-World Communication (MAIN ↔ ISOLATED)
+- Interceptor (MAIN world) dan content scripts (ISOLATED world) **tidak share `window` object**
+- Komunikasi HARUS via `window.postMessage` — satu-satunya bridge
+- Pattern: content script kirim request → interceptor respond dengan cached data
+- Direct `fetch` dari ISOLATED world ke Shopee API → **403 Forbidden** (butuh anti-fraud headers)
+- Gunakan `__shopeemaxFetch` (webpack hook, MAIN world) untuk API calls
+
 ## Known Issues / Gotchas
 - Shopee DOM structure sering berubah — selector bisa break kapan saja
 - API interception butuh `run_at: 'document_start'` — kalau telat, data API tidak ter-capture
 - Mobile API headers harus include `X-API-SOURCE: android` untuk dapat sold data
 - Rate limit Shopee: max ~1 req/sec, exponential backoff on 429
+- PDP API response bisa datang SEBELUM content script mount (`document_idle`) — pakai request/response pattern, bukan hanya listen
+- `plasmo dev` build butuh dev server running; untuk testing tanpa server, pakai `plasmo build` (prod) dari `build/chrome-mv3-prod/`

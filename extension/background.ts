@@ -66,6 +66,18 @@ function shopeeMaxInterceptor() {
     const p = location.pathname;
     return p.includes('/search') || p.includes('-cat.') || p.includes('/cat.') || p.includes('all_categories');
   }
+  function isPDPPage() {
+    const p = location.pathname;
+    return /\-i\.\d+\.\d+/.test(p) || /^\/product\/\d+\/\d+/.test(p);
+  }
+  function extractPDPIds(): { shopid: string; itemid: string } | null {
+    const p = location.pathname;
+    const m1 = p.match(/-i\.(\d+)\.(\d+)/);
+    if (m1) return { shopid: m1[1], itemid: m1[2] };
+    const m2 = p.match(/^\/product\/(\d+)\/(\d+)/);
+    if (m2) return { shopid: m2[1], itemid: m2[2] };
+    return null;
+  }
 
   // ── Webpack hook functions ──
 
@@ -237,6 +249,32 @@ function shopeeMaxInterceptor() {
     }
   }
 
+  let _pdpFetchInFlight = false;
+  function fetchPDPData() {
+    if (!(window as any).__shopeemaxFetch || !isPDPPage() || _pdpFetchInFlight) return;
+    if ((window as any).shopeemaxPDPVariantData) return;
+    const ids = extractPDPIds();
+    if (!ids) return;
+    _pdpFetchInFlight = true;
+    const fullUrl = `${location.origin}/api/v4/pdp/get_pc?item_id=${ids.itemid}&shop_id=${ids.shopid}`;
+    try {
+      const result = (window as any).__shopeemaxFetch('get', fullUrl);
+      if (result && typeof result.then === 'function') {
+        result.then((res: any) => {
+          if (res && typeof res.json === 'function') {
+            res.json().then((d: any) => processPDPResponse(fullUrl, d)).catch(() => {});
+          } else if (res && typeof res === 'object') {
+            processPDPResponse(fullUrl, res.data || res);
+          }
+        }).catch(() => {}).finally(() => { _pdpFetchInFlight = false; });
+      } else {
+        _pdpFetchInFlight = false;
+      }
+    } catch (e) {
+      _pdpFetchInFlight = false;
+    }
+  }
+
   function initWebpackHook() {
     const startTime = Date.now();
     const interval = setInterval(() => {
@@ -250,7 +288,7 @@ function shopeeMaxInterceptor() {
         clearInterval(interval);
         installWebpackHook(result.depChunkIds, result.securityModuleId!);
         // Re-fetch current page with anti-fraud headers after module is ready
-        setTimeout(() => fetchCurrentPage(), 1500);
+        setTimeout(() => { fetchCurrentPage(); fetchPDPData(); }, 1500);
       }
     }, 300);
   }
@@ -375,9 +413,12 @@ function shopeeMaxInterceptor() {
 
   function processPDPResponse(url: string, data: any) {
     const item = data?.data?.item || data?.item;
-    if (!item || !item.itemid) return;
+    if (!item) return;
+    const itemId = item.itemid || item.item_id;
+    const shopId = item.shopid || item.shop_id;
+    if (!itemId) return;
 
-    const key = String(item.itemid);
+    const key = String(itemId);
     (window as any).shopeemaxPDPCache[key] = {
       historical_sold: item.historical_sold || 0,
       sold: item.sold || 0,
@@ -398,6 +439,39 @@ function shopeeMaxInterceptor() {
           count: (window as any).shopeemaxCapturedProducts.length, newCount: 0, enriched: true
         });
       }
+    }
+
+    // Store & post variant data to PDP widget
+    const models = item.models || [];
+    if (models.length > 0) {
+      const pdpVariantData = {
+        itemid: itemId,
+        shopid: shopId,
+        name: item.name || '',
+        price_min: item.price_min || 0,
+        price_max: item.price_max || 0,
+        historical_sold: item.historical_sold || 0,
+        sold: item.sold || 0,
+        stock: item.stock || 0,
+        cmt_count: item.cmt_count || 0,
+        item_rating: item.item_rating || null,
+        shop_location: item.shop_location || '',
+        shop_name: item.shop_name || '',
+        is_official_shop: !!item.is_official_shop || !!item.show_official_shop_label,
+        tier_variations: item.tier_variations || [],
+        models: models.map((m: any) => ({
+          modelid: m.modelid || m.model_id || 0,
+          name: m.name || '',
+          price: m.price || 0,
+          stock: m.stock || 0,
+          sold: m.sold || 0,
+          promotionid: m.promotionid || m.promotion_id || 0,
+          price_before_discount: m.price_before_discount || 0,
+        })),
+      };
+      // Persist on window so late-loading content scripts can read it
+      (window as any).shopeemaxPDPVariantData = pdpVariantData;
+      postMsg('shopemax-pdp-data-ready', pdpVariantData);
     }
   }
 
@@ -444,6 +518,17 @@ function shopeeMaxInterceptor() {
     });
     return origSend.apply(this, arguments as any);
   };
+
+  // Respond to data requests from late-loading content scripts (ISOLATED world)
+  window.addEventListener('message', (event) => {
+    if (event.data?.type === 'shopemax-pdp-data-request') {
+      if ((window as any).shopeemaxPDPVariantData) {
+        postMsg('shopemax-pdp-data-ready', (window as any).shopeemaxPDPVariantData);
+      } else {
+        fetchPDPData();
+      }
+    }
+  });
 
   initWebpackHook();
   console.log('[ShopeeMax] Interceptor installed');

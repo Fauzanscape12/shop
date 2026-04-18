@@ -51,6 +51,10 @@ class IngestProduct(BaseModel):
     shop_location: str = ""
     is_ad: bool = False
     image: str = ""
+    ctime: int = 0
+    is_official_shop: bool = False
+    is_preferred_plus_seller: bool = False
+    shopee_verified: bool = False
 
 
 class IngestRequest(BaseModel):

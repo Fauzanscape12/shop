@@ -21,6 +21,8 @@ export const config: PlasmoBackgroundConfig = {
 
 function shopeeMaxInterceptor() {
   if ((window as any).__shopeemaxInterceptorInstalled) return;
+  // Don't intercept verify/captcha pages — breaks captcha rendering
+  if (location.pathname.includes('/verify/')) return;
   (window as any).__shopeemaxInterceptorInstalled = true;
   (window as any).shopeemaxCapturedProducts = [];
   (window as any).shopeemaxPDPCache = (window as any).shopeemaxPDPCache || {};
@@ -31,6 +33,7 @@ function shopeeMaxInterceptor() {
   let _webpackFetchInFlight = false;
 
   let lastUrl = location.href;
+  let _navEpoch = 0;
 
   function postMsg(type: string, payload: any) {
     payload.source = 'shopemax-interceptor';
@@ -42,9 +45,17 @@ function shopeeMaxInterceptor() {
     const newUrl = location.href;
     if (newUrl === lastUrl) return;
     lastUrl = newUrl;
+    _navEpoch++;
+    _freshNav = true;
     (window as any).shopeemaxCapturedProducts = [];
+    (window as any).shopeemaxPDPVariantData = null;
     postMsg('shopemax-url-changed', { url: newUrl });
-    setTimeout(() => fetchCurrentPage(), 800);
+    const epoch = _navEpoch;
+    // Longer delay — give Shopee's natural API response time to arrive first
+    // fetchCurrentPage() is only a fallback and may return differently sorted data
+    setTimeout(() => {
+      if (_navEpoch === epoch) fetchCurrentPage();
+    }, 2500);
   }
 
   const origPush = history.pushState;
@@ -188,6 +199,40 @@ function shopeeMaxInterceptor() {
     }
   }
 
+  // Extract the deepest (leaf) category ID from URL path
+  // Shopee URLs: /Name-cat.L1ID or /Name-cat.L1ID.L2ID or /Name-cat.L1ID.L2ID.L3ID
+  function extractCatId(): string | null {
+    const m = location.pathname.match(/-cat\.([\d.]+)/);
+    if (!m) return null;
+    const ids = m[1].split('.');
+    return ids[ids.length - 1]; // Always use the deepest/leaf category
+  }
+
+  // Validate that an intercepted API response belongs to the current page
+  function isApiForCurrentPage(apiUrl: string): boolean {
+    try {
+      const u = new URL(apiUrl, location.origin);
+      const p = u.searchParams;
+      const currentPath = location.pathname;
+      const currentParams = new URLSearchParams(location.search);
+
+      // Search page: reject if keyword doesn't match
+      if (currentPath.includes('/search')) {
+        const pageKw = (currentParams.get('keyword') || '').toLowerCase();
+        const apiKw = (p.get('keyword') || '').toLowerCase();
+        if (pageKw && apiKw && pageKw !== apiKw) return false;
+      }
+
+      // Category page: reject if category ID doesn't match
+      const leafCatId = extractCatId();
+      if (leafCatId) {
+        const apiCatId = p.get('match_id') || p.get('catid') || p.get('categoryid') || p.get('category_id');
+        if (apiCatId && apiCatId !== leafCatId) return false;
+      }
+    } catch {}
+    return true;
+  }
+
   function buildSearchApiUrl(): string | null {
     const path = location.pathname;
     const params = new URLSearchParams(location.search);
@@ -210,9 +255,8 @@ function shopeeMaxInterceptor() {
       return `/api/v4/search/search_items?by=${by}&keyword=${encodeURIComponent(keyword)}&limit=60&newest=${newest}&order=${order}&page_type=search&scenario=PAGE_GLOBAL_SEARCH&version=2${extra}`;
     }
 
-    const catMatch = path.match(/-cat\.(\d+)/);
-    if (catMatch) {
-      const catId = catMatch[1];
+    const catId = extractCatId();
+    if (catId) {
       return `/api/v4/search/search_items?by=${by}&limit=60&match_id=${catId}&newest=${newest}&order=${order}&page_type=search&scenario=PAGE_CATEGORY&source=SRP&version=2${extra}`;
     }
 
@@ -223,28 +267,59 @@ function shopeeMaxInterceptor() {
     if (!(window as any).__shopeemaxFetch) return;
     if (!isSearchPage()) return;
     if (_webpackFetchInFlight) return;
-    const apiUrl = buildSearchApiUrl();
-    if (!apiUrl) return;
+    if ((window as any).shopeemaxCapturedProducts.length > 0) return;
     _webpackFetchInFlight = true;
+
+    const catId = extractCatId();
+
+    // Category pages: try recommend_v2 first (matches what Shopee actually displays)
+    if (catId) {
+      const rcmdUrl = `${location.origin}/api/v4/recommend/recommend?bundle=category_landing_page&cat_level=1&catid=${catId}&limit=60&offset=0`;
+      try {
+        const result = (window as any).__shopeemaxFetch('get', rcmdUrl);
+        if (result && typeof result.then === 'function') {
+          result.then((res: any) => {
+            const d = (res && typeof res.json === 'function') ? null : (res?.data || res);
+            if (d) {
+              const items = extract(d.data || d);
+              if (items.length > 0) {
+                processSearch(rcmdUrl, d.data || d);
+                return;
+              }
+            }
+            // recommend failed — fallback to search_items
+            fetchViaSearchApi();
+          }).catch(() => fetchViaSearchApi())
+            .finally(() => { _webpackFetchInFlight = false; });
+          return;
+        }
+      } catch {}
+    }
+
+    fetchViaSearchApi();
+  }
+
+  function fetchViaSearchApi() {
+    const apiUrl = buildSearchApiUrl();
+    if (!apiUrl) { _webpackFetchInFlight = false; return; }
     const fullUrl = location.origin + apiUrl;
     try {
       const result = (window as any).__shopeemaxFetch('get', fullUrl);
       if (result && typeof result.then === 'function') {
         result.then((res: any) => {
           if (res && typeof res.json === 'function') {
-            // Response object (went through fetch) — interceptor already handles it
+            // Response object — interceptor already handles via fetch override
           } else if (res && typeof res === 'object') {
-            // Direct JSON response from httpModule
             processSearch(fullUrl, res.data || res);
           }
         }).catch((e: any) => {
-          console.warn('[ShopeeMax] Anti-fraud fetch failed:', e);
+          console.warn('[ShopeeMax] Fallback fetch failed:', e);
         }).finally(() => { _webpackFetchInFlight = false; });
       } else {
         _webpackFetchInFlight = false;
       }
     } catch (e) {
-      console.warn('[ShopeeMax] Anti-fraud fetch error:', e);
+      console.warn('[ShopeeMax] Fallback fetch error:', e);
       _webpackFetchInFlight = false;
     }
   }
@@ -293,6 +368,19 @@ function shopeeMaxInterceptor() {
     }, 300);
   }
 
+  // Parse Shopee formatted count strings: "1,2rb" → 1200, "5jt" → 5000000, "500+" → 500
+  function parseFormattedCount(s: string): number {
+    if (!s || typeof s !== 'string') return 0;
+    const clean = s.replace(/[+.,]/g, m => m === ',' || m === '.' ? '.' : '').trim().toLowerCase();
+    const m = clean.match(/^([\d.]+)\s*(rb|ribu|k|jt|juta|m)?$/);
+    if (!m) return parseInt(s.replace(/\D/g, ''), 10) || 0;
+    const num = parseFloat(m[1]);
+    const unit = m[2];
+    if (unit === 'rb' || unit === 'ribu' || unit === 'k') return Math.round(num * 1000);
+    if (unit === 'jt' || unit === 'juta' || unit === 'm') return Math.round(num * 1000000);
+    return Math.round(num);
+  }
+
   function mergeItem(item: any, sectionAd: boolean) {
     const basic = item.item_basic || {};
     const prod: any = {};
@@ -317,8 +405,34 @@ function shopeeMaxInterceptor() {
       } catch (_) {}
     }
 
-    // Normalize item_card_display_* fields (Shopee 2025+ / category pages)
-    // These fields often replace legacy fields on category/recommend pages
+    // ── Normalize field name variants (recommend/category APIs use different names) ──
+
+    // sold (monthly): monthly_sold, monthly_sold_count — explicitly monthly fields only
+    if (!(prod.sold > 0)) {
+      prod.sold = prod.monthly_sold || prod.monthly_sold_count || 0;
+    }
+    // historical_sold (total): historical_sold_count, total_sold, sold_count (ambiguous → treat as total)
+    if (!(prod.historical_sold > 0)) {
+      prod.historical_sold = prod.historical_sold_count || prod.total_sold || prod.sold_count || 0;
+    }
+    // stock: stock_count
+    if (!(prod.stock > 0) && prod.stock_count > 0) {
+      prod.stock = prod.stock_count;
+    }
+    // cmt_count: comment_count, review_count
+    if (!(prod.cmt_count > 0)) {
+      prod.cmt_count = prod.comment_count || prod.review_count || 0;
+    }
+    // rating: item_card_display_rating, rating_star (top-level)
+    if ((!prod.item_rating || !(prod.item_rating.rating_star > 0)) && prod.rating_star > 0) {
+      prod.item_rating = { rating_star: prod.rating_star, rating_count: prod.rating_count || [0] };
+    }
+    // itemid: item_id
+    if (!prod.itemid && prod.item_id) prod.itemid = prod.item_id;
+    // shopid: shop_id
+    if (!prod.shopid && prod.shop_id) prod.shopid = prod.shop_id;
+
+    // ── item_card_display_* fields (Shopee 2025+ / category pages) ──
     if (!(prod.historical_sold > 0) && prod.item_card_display_sold_count) {
       const dsc = prod.item_card_display_sold_count;
       if (typeof dsc === 'object' && dsc !== null) {
@@ -326,6 +440,9 @@ function shopeeMaxInterceptor() {
         if (dsc.monthly_sold_count > 0 && !(prod.sold > 0)) prod.sold = dsc.monthly_sold_count;
       } else if (typeof dsc === 'number' && dsc > 0) {
         prod.historical_sold = dsc;
+      } else if (typeof dsc === 'string' && dsc.length > 0) {
+        const parsed = parseFormattedCount(dsc);
+        if (parsed > 0) prod.historical_sold = parsed;
       }
     }
     if ((!prod.item_rating || !(prod.item_rating.rating_star > 0)) && prod.item_card_display_rating != null) {
@@ -338,17 +455,77 @@ function shopeeMaxInterceptor() {
       prod.cmt_count = prod.item_card_display_comment_count;
     }
 
+    // Formatted string fallbacks
+    if (!(prod.sold > 0) && typeof prod.sold_count_formatted === 'string') {
+      const parsed = parseFormattedCount(prod.sold_count_formatted);
+      if (parsed > 0) prod.sold = parsed;
+    }
+    if (!(prod.historical_sold > 0) && typeof prod.historical_sold_count_formatted === 'string') {
+      const parsed = parseFormattedCount(prod.historical_sold_count_formatted);
+      if (parsed > 0) prod.historical_sold = parsed;
+    }
+
+    // Scan all fields for any sold-like numeric data
+    if (!(prod.historical_sold > 0)) {
+      for (const key of Object.keys(prod)) {
+        const k = key.toLowerCase();
+        if (!(k.includes('sold') || k.includes('sales'))) continue;
+        const val = prod[key];
+        if (typeof val === 'number' && val > 0) {
+          if (k.includes('monthly') || k.includes('30d')) {
+            if (!(prod.sold > 0)) prod.sold = val;
+          } else {
+            prod.historical_sold = val;
+          }
+          break;
+        } else if (typeof val === 'string' && val.length > 0 && val !== '0') {
+          const parsed = parseFormattedCount(val);
+          if (parsed > 0) { prod.historical_sold = parsed; break; }
+        }
+      }
+    }
+
     return prod;
+  }
+
+  // Deep-search any object tree for arrays of product-like objects
+  function findProductArrays(obj: any, depth: number): any[] {
+    if (depth > 6 || !obj || typeof obj !== 'object') return [];
+    if (Array.isArray(obj)) {
+      // Check if this array contains product-like objects
+      if (obj.length > 0) {
+        const first = obj[0];
+        if (first && typeof first === 'object' &&
+            (first.itemid || first.item_id || first.item_basic?.itemid || first.item_basic?.item_id)) {
+          return obj;
+        }
+      }
+      // Search deeper in array elements
+      for (const el of obj) {
+        const found = findProductArrays(el, depth + 1);
+        if (found.length > 0) return found;
+      }
+      return [];
+    }
+    // Search object values
+    for (const key of Object.keys(obj)) {
+      const found = findProductArrays(obj[key], depth + 1);
+      if (found.length > 0) return found;
+    }
+    return [];
   }
 
   function extract(data: any): any[] {
     if (!data) return [];
     const items: any[] = [];
+
+    // ── Known response structures ──
+
     if (data.sections && Array.isArray(data.sections)) {
       for (const sec of data.sections) {
         const isAd = !!(sec.type === 'ads' || sec.is_ad || sec.label === 'ads' || sec.t_id === 'ads');
-        // Handle both sec.data.item (search) and sec.data.items (category/recommend)
-        const secItems = sec.data?.item || sec.data?.items;
+        // Handle: sec.data.item, sec.data.items, sec.data.itemList
+        const secItems = sec.data?.item || sec.data?.items || sec.data?.itemList;
         if (Array.isArray(secItems)) {
           for (const it of secItems) items.push(mergeItem(it, isAd));
         }
@@ -357,13 +534,23 @@ function shopeeMaxInterceptor() {
     if (data.items && Array.isArray(data.items)) {
       for (const it of data.items) items.push(mergeItem(it, false));
     }
-    // Top-level item array (some category endpoints)
     if (data.item && Array.isArray(data.item)) {
       for (const it of data.item) items.push(mergeItem(it, false));
+    }
+    // recommend_v2 / category landing specific
+    if (data.top_products && Array.isArray(data.top_products)) {
+      for (const it of data.top_products) items.push(mergeItem(it, false));
     }
     if (Array.isArray(data)) {
       for (const it of data) items.push(mergeItem(it, false));
     }
+
+    // ── Fallback: deep-search for product arrays in any structure ──
+    if (items.length === 0) {
+      const found = findProductArrays(data, 0);
+      for (const it of found) items.push(mergeItem(it, false));
+    }
+
     return items.filter(it => it.itemid);
   }
 
@@ -389,26 +576,36 @@ function shopeeMaxInterceptor() {
     return changed;
   }
 
+  let _freshNav = true; // After URL change, first data batch replaces (not appends)
+
   function store(products: any[]) {
-    let n = 0;
-    for (let i = 0; i < products.length; i++) {
-      const p = products[i];
-      if (!p?.itemid) continue;
-      if (!(window as any).shopeemaxCapturedProducts.some((x: any) => x.itemid === p.itemid)) {
-        (window as any).shopeemaxCapturedProducts.push(p);
-        n++;
+    const filtered = products.filter(p => p?.itemid);
+    if (filtered.length === 0) return;
+
+    if (_freshNav) {
+      // First data after navigation — replace to avoid mixing with stale data
+      (window as any).shopeemaxCapturedProducts = filtered;
+      _freshNav = false;
+    } else {
+      // Subsequent data (pagination, lazy load) — append with dedup
+      let n = 0;
+      for (const p of filtered) {
+        if (!(window as any).shopeemaxCapturedProducts.some((x: any) => x.itemid === p.itemid)) {
+          (window as any).shopeemaxCapturedProducts.push(p);
+          n++;
+        }
       }
+      if (n === 0) return;
     }
-    if (n > 0) {
-      enrichFromPDPCache();
-      const total = (window as any).shopeemaxCapturedProducts.length;
-      try {
-        postMsg('shopemax-data-ready', {
-          products: JSON.parse(JSON.stringify((window as any).shopeemaxCapturedProducts)),
-          count: total, newCount: n
-        });
-      } catch (e) {}
-    }
+
+    enrichFromPDPCache();
+    const all = (window as any).shopeemaxCapturedProducts;
+    try {
+      postMsg('shopemax-data-ready', {
+        products: JSON.parse(JSON.stringify(all)),
+        count: all.length, newCount: filtered.length
+      });
+    } catch (e) {}
   }
 
   function processPDPResponse(url: string, data: any) {
@@ -477,6 +674,7 @@ function shopeeMaxInterceptor() {
 
   function processSearch(url: string, data: any) {
     if (!data || !isSearchPage()) return;
+    if (!isApiForCurrentPage(url)) return;
     const items = extract(data.data || data);
     if (items.length > 0) store(items);
   }
@@ -519,6 +717,103 @@ function shopeeMaxInterceptor() {
     return origSend.apply(this, arguments as any);
   };
 
+  // ── Enrichment via item API (MAIN world) ──
+  let _enrichInFlight = false;
+
+  function simulateHumanScroll(): Promise<void> {
+    return new Promise(resolve => {
+      const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      const stepSize = Math.ceil(docHeight / 8);
+      let step = 0;
+      const down = setInterval(() => {
+        step++;
+        window.scrollTo({ top: Math.min(step * stepSize, docHeight), behavior: 'smooth' });
+        if (step >= 8) {
+          clearInterval(down);
+          setTimeout(() => {
+            let up = 8;
+            const upI = setInterval(() => {
+              up--;
+              window.scrollTo({ top: Math.max(up * stepSize, 0), behavior: 'smooth' });
+              if (up <= 0) { clearInterval(upI); setTimeout(resolve, 300); }
+            }, 120);
+          }, 500);
+        }
+      }, 150);
+    });
+  }
+
+  async function fetchOneItem(it: {itemid: number, shopid: number}): Promise<{id: string, data: any} | null> {
+    try {
+      const url = `${location.origin}/api/v4/item/get?itemid=${it.itemid}&shopid=${it.shopid}`;
+      const res = await (window as any).__shopeemaxFetch('get', url);
+      const d = res?.data || res;
+      const item = d?.data || d?.item || d;
+      if (!item || (item.historical_sold == null && item.sold == null)) return null;
+      const ir = item.item_rating || {};
+      const rc = ir.rating_count || [0];
+      const data = {
+        sold: item.sold || 0,
+        historical_sold: item.historical_sold || 0,
+        rating: Math.round((ir.rating_star || 0) * 10) / 10,
+        stock: item.stock || 0,
+        review_count: rc[0] || item.cmt_count || 0,
+        shop_location: item.shop_location || '',
+        is_official_shop: !!item.is_official_shop || !!item.show_official_shop_label,
+        is_preferred_plus_seller: !!item.is_preferred_plus_seller,
+        shopee_verified: !!item.shopee_verified || !!item.show_shopee_verified_label,
+      };
+      (window as any).shopeemaxPDPCache[String(it.itemid)] = {
+        ...data, cmt_count: item.cmt_count || 0, ctime: item.ctime || 0,
+        item_rating: item.item_rating || null,
+      };
+      return { id: String(it.itemid), data };
+    } catch { return null; }
+  }
+
+  async function enrichItemsViaWebpack(items: Array<{itemid: number, shopid: number}>) {
+    if (_enrichInFlight || !(window as any).__shopeemaxFetch) return;
+    if (location.pathname.includes('/verify/')) return;
+    _enrichInFlight = true;
+
+    const needsEnrich = items.filter(it => {
+      const c = (window as any).shopeemaxPDPCache[String(it.itemid)];
+      return !c || !(c.historical_sold > 0);
+    });
+    if (needsEnrich.length === 0) { _enrichInFlight = false; return; }
+
+    await simulateHumanScroll();
+    console.log(`[ShopeeMax] Enriching ${needsEnrich.length} items`);
+
+    const results: Record<string, any> = {};
+    for (let i = 0; i < needsEnrich.length; i++) {
+      // Stop if redirected to verify page
+      if (location.pathname.includes('/verify/')) {
+        console.log('[ShopeeMax] Verify page detected, stopping enrichment');
+        break;
+      }
+      const r = await fetchOneItem(needsEnrich[i]);
+      if (r) results[r.id] = r.data;
+
+      // Update UI every 5 items
+      if ((i + 1) % 5 === 0 && Object.keys(results).length > 0) {
+        enrichFromPDPCache();
+        const all = (window as any).shopeemaxCapturedProducts;
+        postMsg('shopemax-enrich-response', { results: { ...results } });
+        postMsg('shopemax-data-ready', {
+          products: JSON.parse(JSON.stringify(all)),
+          count: all.length, newCount: 0, enriched: true
+        });
+      }
+      // Delay between each request — human-like browsing
+      if (i < needsEnrich.length - 1) {
+        await new Promise(r => setTimeout(r, 1500 + Math.random() * 1500));
+      }
+    }
+    console.log(`[ShopeeMax] Done: ${Object.keys(results).length}/${needsEnrich.length}`);
+    _enrichInFlight = false;
+  }
+
   // Respond to data requests from late-loading content scripts (ISOLATED world)
   window.addEventListener('message', (event) => {
     if (event.data?.type === 'shopemax-pdp-data-request') {
@@ -527,6 +822,9 @@ function shopeeMaxInterceptor() {
       } else {
         fetchPDPData();
       }
+    }
+    if (event.data?.type === 'shopemax-enrich-request' && event.data.items) {
+      enrichItemsViaWebpack(event.data.items);
     }
   });
 
@@ -577,19 +875,100 @@ async function ingestProducts(products: any[], keyword: string): Promise<any> {
 }
 
 async function enrichProducts(items: Array<{itemid: number, shopid: number}>): Promise<Record<string, any>> {
+  console.log(`[ShopeeMax] Enriching ${items.length} items`)
+
+  // Try backend first
   try {
     const backendUrl = await getBackendUrl()
+    const controller = new AbortController()
+    const tid = setTimeout(() => controller.abort(), 5000)
     const response = await fetch(`${backendUrl}/api/v1/products/enrich`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items })
+      body: JSON.stringify({ items }),
+      signal: controller.signal,
     })
-    if (!response.ok) return {}
-    const data = await response.json()
-    return data.results || {}
-  } catch {
-    return {}
+    clearTimeout(tid)
+    if (response.ok) {
+      const data = await response.json()
+      const results = data.results || {}
+      const hasData = Object.values(results).some((r: any) => r.historical_sold > 0 || r.sold > 0)
+      if (hasData) {
+        console.log(`[ShopeeMax] Backend enrichment OK: ${Object.keys(results).length} results`)
+        return results
+      }
+      console.log('[ShopeeMax] Backend returned no sold data, falling back to mobile API')
+    }
+  } catch (e) {
+    console.log('[ShopeeMax] Backend unreachable, using mobile API fallback')
   }
+
+  // Fallback: direct Shopee Mobile API call from service worker
+  return enrichViaMobileAPI(items)
+}
+
+async function fetchMobileItemDetail(itemid: number, shopid: number): Promise<any> {
+  try {
+    const resp = await fetch(
+      `https://mall.shopee.co.id/api/v4/item/get?itemid=${itemid}&shopid=${shopid}`,
+      {
+        headers: {
+          "X-API-SOURCE": "android",
+          "X-SHOPEE-LANGUAGE": "id",
+          "Accept": "application/json",
+        },
+      }
+    )
+    if (!resp.ok) {
+      console.warn(`[ShopeeMax] Mobile API ${resp.status} for item ${itemid}`)
+      return null
+    }
+    const json = await resp.json()
+    const item = json?.data || json?.item
+    if (!item) {
+      console.warn(`[ShopeeMax] Mobile API no item data for ${itemid}`)
+      return null
+    }
+
+    const ir = item.item_rating || {}
+    const ratingCounts = ir.rating_count || [0]
+
+    return {
+      sold: item.sold || 0,
+      historical_sold: item.historical_sold || 0,
+      rating: Math.round((ir.rating_star || 0) * 10) / 10,
+      stock: item.stock || 0,
+      review_count: ratingCounts[0] || item.cmt_count || 0,
+      price: (item.price || 0) > 100000 ? item.price / 100000 : (item.price || 0),
+      shop_location: item.shop_location || '',
+      is_official_shop: !!item.is_official_shop || !!item.show_official_shop_label,
+      is_preferred_plus_seller: !!item.is_preferred_plus_seller,
+      shopee_verified: !!item.shopee_verified || !!item.show_shopee_verified_label,
+      cached: false,
+    }
+  } catch (e) {
+    console.warn(`[ShopeeMax] Mobile API error for item ${itemid}:`, e)
+    return null
+  }
+}
+
+function sleep(ms: number) { return new Promise(r => setTimeout(r, ms)) }
+
+async function enrichViaMobileAPI(items: Array<{itemid: number, shopid: number}>): Promise<Record<string, any>> {
+  const results: Record<string, any> = {}
+  // Limit to prevent service worker timeout (MV3 has ~30s limit)
+  const toFetch = items.slice(0, 20)
+  console.log(`[ShopeeMax] Mobile API enrichment: ${toFetch.length}/${items.length} items`)
+
+  // Sequential with small delay to avoid rate limit
+  for (const it of toFetch) {
+    const data = await fetchMobileItemDetail(it.itemid, it.shopid)
+    if (data) results[String(it.itemid)] = data
+    await sleep(300)
+  }
+
+  console.log(`[ShopeeMax] Mobile API enrichment done: ${Object.keys(results).length} results`)
+  return results
 }
 
 // ── Message Handlers ───────────────────────────────────────────
@@ -747,6 +1126,33 @@ async function trackProduct(productData: any) {
     }
   }
 }
+
+// ── Navigation Listeners ────────────────────────────────────────
+// Ensure interceptor is always injected — handles SPA navigation,
+// service worker wake-up, and full page reloads.
+
+function ensureInterceptor(tabId: number, url: string) {
+  if (!url.startsWith('https://shopee.co.id')) return;
+  if (url.includes('/verify/')) return;
+  chrome.scripting.executeScript({
+    target: { tabId },
+    func: shopeeMaxInterceptor,
+    world: 'MAIN' as any,
+    injectImmediately: true,
+  }).catch(() => {});
+}
+
+// SPA navigation (pushState/replaceState)
+chrome.webNavigation.onHistoryStateUpdated.addListener((details) => {
+  if (details.frameId !== 0) return;
+  ensureInterceptor(details.tabId, details.url);
+});
+
+// Full page loads
+chrome.webNavigation.onCommitted.addListener((details) => {
+  if (details.frameId !== 0) return;
+  ensureInterceptor(details.tabId, details.url);
+});
 
 chrome.runtime.onInstalled.addListener(() => {
   console.log("[ShopeeMax] Extension installed")

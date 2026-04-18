@@ -5,8 +5,7 @@ import { tokens } from './SearchPageAnalytics/designTokens';
 
 export const config: PlasmoCSConfig = {
   matches: [
-    'https://shopee.co.id/*-i.*.*',
-    'https://shopee.co.id/product/*',
+    'https://shopee.co.id/*'
   ],
   all_frames: false,
   run_at: 'document_idle',
@@ -348,6 +347,15 @@ function ProductPageAnalytics() {
         gotData = false;
         removeWidget();
         setPdpData(null);
+        // Re-request PDP data if navigated to a product page
+        if (isPDPPage()) {
+          setTimeout(() => {
+            window.postMessage({ type: 'shopemax-pdp-data-request' }, '*');
+          }, 500);
+          setTimeout(() => {
+            if (!gotData) window.postMessage({ type: 'shopemax-pdp-data-request' }, '*');
+          }, 3000);
+        }
       }
     };
 

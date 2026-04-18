@@ -12,4 +12,13 @@ export const config: PlasmoCSConfig = {
 // It asks the background to inject interceptor into MAIN world via chrome.scripting.executeScript.
 // This bypasses page CSP entirely.
 
-chrome.runtime.sendMessage({ action: 'injectInterceptor' });
+chrome.runtime.sendMessage({ action: 'injectInterceptor' }, () => {
+  if (chrome.runtime.lastError) {
+    // Service worker might be waking up — retry
+    setTimeout(() => {
+      chrome.runtime.sendMessage({ action: 'injectInterceptor' }, () => {
+        void chrome.runtime.lastError;
+      });
+    }, 500);
+  }
+});

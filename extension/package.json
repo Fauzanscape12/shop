@@ -5,8 +5,8 @@
   "description": "ShopeeMax Analytics Browser Extension",
   "type": "module",
   "manifest": {
-    "permissions": ["storage", "scripting"],
-    "host_permissions": ["https://shopee.co.id/*"]
+    "permissions": ["storage", "scripting", "webNavigation"],
+    "host_permissions": ["https://shopee.co.id/*", "https://mall.shopee.co.id/*"]
   },
   "scripts": {
     "dev": "plasmo dev",

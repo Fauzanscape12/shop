@@ -4,9 +4,7 @@ import type { PlasmoCSConfig } from 'plasmo';
 
 export const config: PlasmoCSConfig = {
   matches: [
-    'https://shopee.co.id/search*',
-    'https://shopee.co.id/*-cat.*',
-    'https://shopee.co.id/all_categories*'
+    'https://shopee.co.id/*'
   ],
   all_frames: false,
   run_at: "document_idle",
@@ -381,7 +379,7 @@ const convertAPIProductToProductData = (apiProduct: any, index: number): Product
     }
   }
 
-  // Sold: coba field lama dulu, fallback ke item_card_display_sold_count (Shopee 2025+)
+  // Sold data from intercepted API
   let soldTotal = apiProduct.historical_sold || 0;
   let sold30d = apiProduct.sold || 0;
   if (soldTotal === 0 || sold30d === 0) {
@@ -389,7 +387,7 @@ const convertAPIProductToProductData = (apiProduct: any, index: number): Product
     if (soldTotal === 0) soldTotal = dsc.total;
     if (sold30d === 0) sold30d = dsc.monthly;
   }
-  // Estimasi sold30d dari soldTotal jika masih 0
+  // Estimate sold30d from soldTotal if still 0
   if (sold30d === 0 && soldTotal > 0) {
     const ctimeForSold = apiProduct.ctime || apiProduct.created_time || 0;
     if (ctimeForSold > 0) {
@@ -2091,57 +2089,17 @@ const SearchPageWidget = () => {
         });
       } catch {}
 
-      // Backend enrichment: fetch sold/rating from DB for products missing sold data
+      // Enrichment: request exact sold data via MAIN world webpack hook
       const needsEnrich = items.filter((p: any) => {
-        const sold = p.historical_sold || p.sold || 0;
-        return sold === 0 && p.itemid && p.shopid;
+        if (!p.itemid || !p.shopid) return false;
+        return !(p.historical_sold > 0) && !(p.sold > 0);
       });
-
       if (needsEnrich.length > 0) {
         const enrichItems = needsEnrich.map((p: any) => ({
           itemid: Number(p.itemid),
           shopid: Number(p.shopid),
         }));
-
-        try {
-          chrome.runtime.sendMessage(
-            { action: 'enrichProducts', items: enrichItems },
-            (enriched: Record<string, any>) => {
-              if (!enriched || Object.keys(enriched).length === 0) return;
-
-              const updatedItems = [...items];
-              let changed = false;
-              for (const item of updatedItems) {
-                const data = enriched[String(item.itemid)];
-                if (!data) continue;
-                if (data.historical_sold > 0 && !(item.historical_sold > 0)) {
-                  item.historical_sold = data.historical_sold;
-                  changed = true;
-                }
-                if (data.sold > 0 && !(item.sold > 0)) {
-                  item.sold = data.sold;
-                  changed = true;
-                }
-                if (data.rating > 0 && !(item.item_rating?.rating_star > 0)) {
-                  item.item_rating = { rating_star: data.rating, rating_count: [data.review_count || 0] };
-                  changed = true;
-                }
-                if (data.stock > 0 && !(item.stock > 0)) {
-                  item.stock = data.stock;
-                  changed = true;
-                }
-              }
-
-              if (changed) {
-                apiProductsRef.current = updatedItems;
-                let enrichedConverted = updatedItems.map((p, i) => convertAPIProductToProductData(p, i));
-                enrichedConverted = detectHeuristicAds(enrichedConverted);
-                setProducts(enrichedConverted);
-                setSummary(calculateSummary(enrichedConverted, 'api'));
-              }
-            }
-          );
-        } catch {}
+        window.postMessage({ type: 'shopemax-enrich-request', items: enrichItems }, '*');
       }
     }
   }, []);
@@ -2190,8 +2148,35 @@ const SearchPageWidget = () => {
       if (event.data?.source !== 'shopemax-interceptor') return;
 
       if (event.data.type === 'shopemax-data-ready' && event.data.products) {
+        // Cancel pending DOM scrape — fresh API data takes priority
+        if (scrapeTimerRef.current) clearTimeout(scrapeTimerRef.current);
+        if (retryTimerRef.current) clearTimeout(retryTimerRef.current);
         apiProductsRef.current = event.data.products;
         processAPIData(event.data.products);
+      } else if (event.data.type === 'shopemax-enrich-response' && event.data.results) {
+        const enriched = event.data.results as Record<string, any>;
+        const curItems = apiProductsRef.current;
+        if (!curItems || curItems.length === 0) return;
+        let changed = false;
+        for (const item of curItems) {
+          const data = enriched[String(item.itemid)];
+          if (!data) continue;
+          if (data.historical_sold > 0) { item.historical_sold = data.historical_sold; changed = true; }
+          if (data.sold > 0) { item.sold = data.sold; changed = true; }
+          if (data.rating > 0) { item.item_rating = { rating_star: data.rating, rating_count: [data.review_count || 0] }; changed = true; }
+          if (data.review_count > 0) { item.cmt_count = data.review_count; changed = true; }
+          if (data.stock > 0) { item.stock = data.stock; changed = true; }
+          if (data.shop_location) { item.shop_location = data.shop_location; changed = true; }
+          if (data.is_official_shop) { item.is_official_shop = true; changed = true; }
+          if (data.is_preferred_plus_seller) { item.is_preferred_plus_seller = true; changed = true; }
+          if (data.shopee_verified) { item.shopee_verified = true; changed = true; }
+        }
+        if (changed) {
+          let enrichedConverted = curItems.map((p: any, i: number) => convertAPIProductToProductData(p, i));
+          enrichedConverted = detectHeuristicAds(enrichedConverted);
+          setProducts(enrichedConverted);
+          setSummary(calculateSummary(enrichedConverted, 'api'));
+        }
       } else if (event.data.type === 'shopemax-url-changed') {
         removeWidget();
         setProducts([]);

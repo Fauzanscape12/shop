@@ -111,6 +111,7 @@ build/
 
 # Brave debug profile
 brave-profile/
+brave-debug-profile/
 
 # Plasmo cache
 extension/.plasmo/

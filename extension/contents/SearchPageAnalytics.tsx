@@ -1377,6 +1377,27 @@ const ProductDetailModal: React.FC<{
     ? [...filtered].sort((a, b) => sortDir === 'asc' ? getSortValue(a, sortKey) - getSortValue(b, sortKey) : getSortValue(b, sortKey) - getSortValue(a, sortKey))
     : filtered;
 
+  const exportCSV = () => {
+    const keyword = new URLSearchParams(window.location.search).get('keyword') || 'export';
+    const headers = ['No', 'Nama Produk', 'Harga', 'Terjual (Total)', 'Terjual (30h)', 'Revenue (Total)', 'Revenue (30h)', 'Rating', 'Review', 'Stok', 'Lokasi', 'Seller Type', 'Ads', 'Link'];
+    const esc = (v: string) => `"${String(v).replace(/"/g, '""')}"`;
+    const rows = sorted.map((p, i) => [
+      i + 1, esc(p.title), p.price, p.sold, p.sold30d,
+      p.price * p.sold, p.price * p.sold30d,
+      p.rating, p.reviewCount, p.stock, esc(p.shopLocation),
+      p.sellerType || '-', p.ad ? 'Yes' : 'No',
+      esc(p.link || `https://shopee.co.id/product/${p.id}`),
+    ].join(','));
+    const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `shopeemax-${keyword}-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const totalPages = Math.max(1, Math.ceil(sorted.length / perPage));
   const safePage = Math.min(currentPage, totalPages);
   const paged = sorted.slice((safePage - 1) * perPage, safePage * perPage);
@@ -1423,10 +1444,17 @@ const ProductDetailModal: React.FC<{
           marginBottom: '16px', paddingBottom: '16px', borderBottom: '1px solid #e5e7eb',
         }}>
           <h2 style={{ margin: 0, fontSize: '22px', fontWeight: 'bold' }}>Detail Analitik Produk</h2>
-          <button onClick={onClose} className="sm-btn" style={{
-            background: 'none', border: 'none', fontSize: '24px',
-            cursor: 'pointer', padding: '8px', color: '#6b7280', transition: 'all 0.15s',
-          }}>X</button>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+            <button onClick={exportCSV} className="sm-btn" style={{
+              background: '#10b981', color: 'white', border: 'none', borderRadius: '6px',
+              fontSize: '13px', cursor: 'pointer', padding: '6px 14px', fontWeight: 600,
+              transition: 'all 0.15s',
+            }}>Export CSV</button>
+            <button onClick={onClose} className="sm-btn" style={{
+              background: 'none', border: 'none', fontSize: '24px',
+              cursor: 'pointer', padding: '8px', color: '#6b7280', transition: 'all 0.15s',
+            }}>X</button>
+          </div>
         </div>
 
         <div style={{ display: 'flex', gap: '12px', marginBottom: '16px', alignItems: 'center', flexWrap: 'wrap' }}>

@@ -760,8 +760,8 @@ function shopeeMaxInterceptor() {
     if (needsEnrich.length === 0) { _enrichInFlight = false; return; }
 
     const WORKERS = 2;
-    const DELAY_MIN = 1500;
-    const DELAY_MAX = 2500;
+    const DELAY_MIN = 2000;
+    const DELAY_MAX = 4000;
     const FAIL_LIMIT = 3;
 
     console.log(`[ShopeeMax] Enriching ${needsEnrich.length} items via item/get (${WORKERS} workers)`);
@@ -784,7 +784,7 @@ function shopeeMaxInterceptor() {
     const worker = async (queue: Array<{itemid: number, shopid: number}>, workerId: number) => {
       let consecutive403 = 0;
       // Stagger workers so they don't fire simultaneously
-      if (workerId > 0) await new Promise(r => setTimeout(r, 800 * workerId));
+      if (workerId > 0) await new Promise(r => setTimeout(r, 1500 * workerId));
 
       for (let i = 0; i < queue.length; i++) {
         if (stopped || location.pathname.includes('/verify/')) {

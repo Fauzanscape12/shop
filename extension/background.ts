@@ -609,11 +609,15 @@ function shopeeMaxInterceptor() {
   }
 
   function processPDPResponse(url: string, data: any) {
-    const item = data?.data?.item || data?.item;
+    const root = data?.data || data;
+    const item = root?.item || data?.item;
     if (!item) return;
     const itemId = item.itemid || item.item_id;
     const shopId = item.shopid || item.shop_id;
     if (!itemId) return;
+
+    // Shop info: PDP API uses "shop_detailed", item/get uses "shop_info"
+    const shopInfo = root?.shop_detailed || root?.shop_info || item?.shop_info || {};
 
     const key = String(itemId);
     (window as any).shopeemaxPDPCache[key] = {
@@ -623,9 +627,9 @@ function shopeeMaxInterceptor() {
       cmt_count: item.cmt_count || 0,
       ctime: item.ctime || 0,
       item_rating: item.item_rating || null,
-      shop_location: item.shop_location || '',
-      is_official_shop: !!item.is_official_shop || !!item.show_official_shop_label,
-      is_preferred_plus_seller: !!item.is_preferred_plus_seller,
+      shop_location: item.shop_location || shopInfo.shop_location || '',
+      is_official_shop: !!item.is_official_shop || !!item.show_official_shop_label || !!shopInfo.is_official_shop,
+      is_preferred_plus_seller: !!item.is_preferred_plus_seller || !!shopInfo.is_preferred_plus_seller,
       shopee_verified: !!item.shopee_verified || !!item.show_shopee_verified_label,
     };
 
@@ -638,37 +642,102 @@ function shopeeMaxInterceptor() {
       }
     }
 
+    // Helper: unwrap value that could be number, object {value:n}, or null
+    const num = (v: any): number => {
+      if (v == null) return 0;
+      if (typeof v === 'number') return v;
+      if (typeof v === 'object') return v.value ?? v.stock ?? v.sold ?? 0;
+      return Number(v) || 0;
+    };
+
+    // Build category breadcrumb from fe_categories
+    const cats = item.fe_categories || item.categories || [];
+    const categoryPath = cats.map((c: any) => c.display_name).join(' > ');
+
     // Store & post variant data to PDP widget
     const models = item.models || [];
     if (models.length > 0) {
+      // PDP API (pdp/get_pc) returns sold=null per model; check if we need item/get
+      const needsItemGet = models[0].sold == null;
+
       const pdpVariantData = {
         itemid: itemId,
         shopid: shopId,
-        name: item.name || '',
-        price_min: item.price_min || 0,
-        price_max: item.price_max || 0,
-        historical_sold: item.historical_sold || 0,
-        sold: item.sold || 0,
-        stock: item.stock || 0,
-        cmt_count: item.cmt_count || 0,
+        name: item.name || item.title || root?.product_meta?.title || '',
+        price_min: num(item.price_min),
+        price_max: num(item.price_max),
+        historical_sold: num(item.historical_sold),
+        sold: num(item.sold),
+        stock: num(item.stock) || num(item.normal_stock),
+        cmt_count: num(item.cmt_count),
         item_rating: item.item_rating || null,
-        shop_location: item.shop_location || '',
-        shop_name: item.shop_name || '',
-        is_official_shop: !!item.is_official_shop || !!item.show_official_shop_label,
+        shop_location: item.shop_location || shopInfo.shop_location || '',
+        shop_name: item.shop_name || shopInfo.name || shopInfo.shop_name || '',
+        is_official_shop: !!item.is_official_shop || !!item.show_official_shop_label || !!shopInfo.is_official_shop,
+        category: categoryPath,
+        ctime: num(item.ctime),
+        liked_count: num(item.liked_count),
         tier_variations: item.tier_variations || [],
         models: models.map((m: any) => ({
           modelid: m.modelid || m.model_id || 0,
           name: m.name || '',
-          price: m.price || 0,
-          stock: m.stock || 0,
-          sold: m.sold || 0,
+          price: num(m.price),
+          stock: num(m.stock) || num(m.normal_stock),
+          sold: num(m.sold),
           promotionid: m.promotionid || m.promotion_id || 0,
-          price_before_discount: m.price_before_discount || 0,
+          price_before_discount: num(m.price_before_discount),
         })),
       };
       // Persist on window so late-loading content scripts can read it
       (window as any).shopeemaxPDPVariantData = pdpVariantData;
       postMsg('shopemax-pdp-data-ready', pdpVariantData);
+
+      // If model sold is null (pdp/get_pc), fetch item/get for per-variant sold data
+      if (needsItemGet && (window as any).__shopeemaxFetch) {
+        const itemGetUrl = `${location.origin}/api/v4/item/get?itemid=${itemId}&shopid=${shopId}`;
+        try {
+          const r = (window as any).__shopeemaxFetch('get', itemGetUrl);
+          if (r && typeof r.then === 'function') {
+            r.then((res: any) => {
+              const parse = (d: any) => {
+                const it = d?.data || d?.item || d;
+                const mdls = it?.models;
+                if (!mdls || mdls.length === 0) return;
+                // Merge sold/stock from item/get into existing variant data
+                const cur = (window as any).shopeemaxPDPVariantData;
+                if (!cur || cur.itemid !== itemId) return;
+                const soldMap: Record<number, {sold: number, stock: number}> = {};
+                mdls.forEach((m: any) => {
+                  const mid = m.modelid || m.model_id || 0;
+                  soldMap[mid] = { sold: m.sold || 0, stock: m.stock || 0 };
+                });
+                let changed = false;
+                cur.models.forEach((m: any) => {
+                  const s = soldMap[m.modelid];
+                  if (s) {
+                    if (s.sold > 0 && m.sold === 0) { m.sold = s.sold; changed = true; }
+                    if (s.stock > 0 && m.stock === 0) { m.stock = s.stock; changed = true; }
+                  }
+                });
+                // Also update item-level sold
+                if (it.historical_sold > 0 && cur.historical_sold === 0) cur.historical_sold = it.historical_sold;
+                if (it.sold > 0 && cur.sold === 0) cur.sold = it.sold;
+                if (it.stock > 0 && cur.stock === 0) cur.stock = it.stock;
+                if (changed || cur.historical_sold > 0) {
+                  console.log('[ShopeeMax] PDP enriched with item/get sold data');
+                  (window as any).shopeemaxPDPVariantData = cur;
+                  postMsg('shopemax-pdp-data-ready', cur);
+                }
+              };
+              if (res && typeof res.json === 'function') {
+                res.json().then(parse).catch(() => {});
+              } else if (res && typeof res === 'object') {
+                parse(res.data || res);
+              }
+            }).catch(() => {});
+          }
+        } catch (_) {}
+      }
     }
   }
 
@@ -822,6 +891,53 @@ function shopeeMaxInterceptor() {
     flushResults();
   }
 
+  // ── Competitor search (for PDP Kompetitor tab) ──
+  async function fetchCompetitors(keyword: string, excludeShopid?: number) {
+    if (!(window as any).__shopeemaxFetch) {
+      postMsg('shopemax-competitor-data', { error: 'Fetch module not available', products: [] });
+      return;
+    }
+    try {
+      const searchKeyword = keyword.split(/\s+/).slice(0, 5).join(' ');
+      const searchUrl = `${location.origin}/api/v4/search/search_items?by=relevancy&keyword=${encodeURIComponent(searchKeyword)}&limit=30&newest=0&order=desc&page_type=search&scenario=PAGE_GLOBAL_SEARCH&version=2`;
+      console.log('[ShopeeMax] Competitor search:', searchKeyword);
+      const fetchPromise = (window as any).__shopeemaxFetch('get', searchUrl);
+      const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 10000));
+      const rawRes = await Promise.race([fetchPromise, timeoutPromise]) as any;
+      // Handle both Response object and plain JSON (same as fetchViaSearchApi/fetchPDPData)
+      let parsed: any;
+      if (rawRes && typeof rawRes.json === 'function') {
+        parsed = await rawRes.json();
+      } else if (rawRes && typeof rawRes === 'object') {
+        parsed = rawRes.data || rawRes;
+      }
+      if (!parsed) {
+        postMsg('shopemax-competitor-data', { error: 'Response kosong', products: [] });
+        return;
+      }
+      const rawItems = extract(parsed.data || parsed);
+      const products = rawItems
+        .filter((p: any) => p.itemid && (!excludeShopid || p.shopid !== excludeShopid))
+        .slice(0, 20)
+        .map((p: any) => ({
+          itemid: p.itemid,
+          shopid: p.shopid,
+          name: p.name || '',
+          price: p.price || 0,
+          historical_sold: p.historical_sold || 0,
+          sold: p.sold || 0,
+          shop_name: p.shop_name || '',
+          image: p.image || '',
+          item_rating: p.item_rating || null,
+        }));
+      console.log(`[ShopeeMax] Competitor results: ${products.length} for "${searchKeyword}"`);
+      postMsg('shopemax-competitor-data', { products });
+    } catch (e) {
+      console.warn('[ShopeeMax] Competitor fetch error:', e);
+      postMsg('shopemax-competitor-data', { error: 'Gagal memuat data kompetitor', products: [] });
+    }
+  }
+
   // Respond to data requests from late-loading content scripts (ISOLATED world)
   window.addEventListener('message', (event) => {
     if (event.data?.type === 'shopemax-pdp-data-request') {
@@ -833,6 +949,9 @@ function shopeeMaxInterceptor() {
     }
     if (event.data?.type === 'shopemax-enrich-request' && event.data.items) {
       enrichItemsViaWebpack(event.data.items);
+    }
+    if (event.data?.type === 'shopemax-competitor-request' && event.data.keyword) {
+      fetchCompetitors(event.data.keyword, event.data.excludeShopid);
     }
   });
 

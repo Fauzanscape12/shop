@@ -111,3 +111,9 @@ build/
 
 # Brave debug profile
 brave-profile/
+
+# Plasmo cache
+extension/.plasmo/
+
+# Windows artifact
+nul

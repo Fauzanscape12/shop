@@ -2042,6 +2042,7 @@ const extractKeywordFromURL = (): string => {
   return '';
 };
 
+
 // ============================================
 // MAIN WIDGET COMPONENT
 // ============================================
@@ -2063,9 +2064,45 @@ const SearchPageWidget = () => {
   const scrapeTimerRef = useRef<NodeJS.Timeout | null>(null);
   const retryTimerRef = useRef<NodeJS.Timeout | null>(null);
   const observerRef = useRef<MutationObserver | null>(null);
+  const enrichmentSentRef = useRef(false);
 
   // Store API products received from MAIN world via postMessage
   const apiProductsRef = useRef<any[]>([]);
+
+  const applyEnrichmentResults = useCallback((enriched: Record<string, any>) => {
+    const curItems = apiProductsRef.current;
+    if (!curItems || curItems.length === 0) return;
+    let changed = false;
+    for (const item of curItems) {
+      const data = enriched[String(item.itemid)];
+      if (!data) continue;
+      if (data.historical_sold > 0) { item.historical_sold = data.historical_sold; changed = true; }
+      if (data.sold > 0) { item.sold = data.sold; changed = true; }
+      if (data.rating > 0) { item.item_rating = { rating_star: data.rating, rating_count: [data.review_count || 0] }; changed = true; }
+      if (data.review_count > 0) { item.cmt_count = data.review_count; changed = true; }
+      if (data.stock > 0) { item.stock = data.stock; changed = true; }
+      if (data.shop_location) { item.shop_location = data.shop_location; changed = true; }
+      if (data.is_official_shop) { item.is_official_shop = true; changed = true; }
+      if (data.is_preferred_plus_seller) { item.is_preferred_plus_seller = true; changed = true; }
+      if (data.shopee_verified) { item.shopee_verified = true; changed = true; }
+    }
+    if (changed) {
+      let enrichedConverted = curItems.map((p: any, i: number) => convertAPIProductToProductData(p, i));
+      enrichedConverted = detectHeuristicAds(enrichedConverted);
+      setProducts(enrichedConverted);
+      setSummary(calculateSummary(enrichedConverted, 'api'));
+
+      // Re-ingest with enriched data so backend cache has sold/rating
+      try {
+        const searchQuery = new URLSearchParams(window.location.search).get('keyword') || '';
+        chrome.runtime.sendMessage({
+          action: 'ingestProducts',
+          products: curItems,
+          keyword: searchQuery,
+        });
+      } catch {}
+    }
+  }, []);
 
   const processAPIData = useCallback((apiProducts?: any[]) => {
     const items = apiProducts || apiProductsRef.current;
@@ -2089,20 +2126,46 @@ const SearchPageWidget = () => {
         });
       } catch {}
 
-      // Enrichment: request exact sold data via MAIN world webpack hook
+      // Enrichment: get exact sold data
       const needsEnrich = items.filter((p: any) => {
         if (!p.itemid || !p.shopid) return false;
         return !(p.historical_sold > 0) && !(p.sold > 0);
       });
-      if (needsEnrich.length > 0) {
+      if (needsEnrich.length > 0 && !enrichmentSentRef.current) {
+        enrichmentSentRef.current = true;
         const enrichItems = needsEnrich.map((p: any) => ({
           itemid: Number(p.itemid),
           shopid: Number(p.shopid),
         }));
-        window.postMessage({ type: 'shopemax-enrich-request', items: enrichItems }, '*');
+
+        // Step 1: Try backend (server-side, no bot detection, enriches all items)
+        try {
+          chrome.runtime.sendMessage({
+            action: 'enrichViaBackend',
+            items: enrichItems,
+          }, (results) => {
+            if (chrome.runtime.lastError) {
+              window.postMessage({ type: 'shopemax-enrich-request', items: enrichItems }, '*');
+              return;
+            }
+            if (results && Object.keys(results).length > 0) {
+              applyEnrichmentResults(results);
+              // Step 2: remaining items → MAIN world item/get
+              const remaining = enrichItems.filter(it => !results[String(it.itemid)]);
+              if (remaining.length > 0) {
+                window.postMessage({ type: 'shopemax-enrich-request', items: remaining }, '*');
+              }
+            } else {
+              // Backend unavailable → all items go to MAIN world item/get
+              window.postMessage({ type: 'shopemax-enrich-request', items: enrichItems }, '*');
+            }
+          });
+        } catch {
+          window.postMessage({ type: 'shopemax-enrich-request', items: enrichItems }, '*');
+        }
       }
     }
-  }, []);
+  }, [applyEnrichmentResults]);
 
   const doScrape = useCallback(() => {
     if (!isShopeeSearchPage()) return;
@@ -2154,30 +2217,9 @@ const SearchPageWidget = () => {
         apiProductsRef.current = event.data.products;
         processAPIData(event.data.products);
       } else if (event.data.type === 'shopemax-enrich-response' && event.data.results) {
-        const enriched = event.data.results as Record<string, any>;
-        const curItems = apiProductsRef.current;
-        if (!curItems || curItems.length === 0) return;
-        let changed = false;
-        for (const item of curItems) {
-          const data = enriched[String(item.itemid)];
-          if (!data) continue;
-          if (data.historical_sold > 0) { item.historical_sold = data.historical_sold; changed = true; }
-          if (data.sold > 0) { item.sold = data.sold; changed = true; }
-          if (data.rating > 0) { item.item_rating = { rating_star: data.rating, rating_count: [data.review_count || 0] }; changed = true; }
-          if (data.review_count > 0) { item.cmt_count = data.review_count; changed = true; }
-          if (data.stock > 0) { item.stock = data.stock; changed = true; }
-          if (data.shop_location) { item.shop_location = data.shop_location; changed = true; }
-          if (data.is_official_shop) { item.is_official_shop = true; changed = true; }
-          if (data.is_preferred_plus_seller) { item.is_preferred_plus_seller = true; changed = true; }
-          if (data.shopee_verified) { item.shopee_verified = true; changed = true; }
-        }
-        if (changed) {
-          let enrichedConverted = curItems.map((p: any, i: number) => convertAPIProductToProductData(p, i));
-          enrichedConverted = detectHeuristicAds(enrichedConverted);
-          setProducts(enrichedConverted);
-          setSummary(calculateSummary(enrichedConverted, 'api'));
-        }
+        applyEnrichmentResults(event.data.results);
       } else if (event.data.type === 'shopemax-url-changed') {
+        enrichmentSentRef.current = false;
         removeWidget();
         setProducts([]);
         setSummary(null);
@@ -2188,7 +2230,7 @@ const SearchPageWidget = () => {
 
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [processAPIData, resetAndRescrape, removeWidget]);
+  }, [processAPIData, applyEnrichmentResults, resetAndRescrape, removeWidget]);
 
   // Initial scrape + MutationObserver
   useEffect(() => {

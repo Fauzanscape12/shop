@@ -98,9 +98,11 @@ async def enrich_from_db(
 
     # Fetch uncached products from Shopee Mobile API
     if uncached:
-        logger.info(f"[Enrich] {len(uncached)} products not in cache, fetching from mobile API")
+        logger.info(f"[Enrich] {len(uncached)} products not in cache, fetching from Shopee API")
         try:
             mobile_results = await shopee_client.get_items_batch(uncached, batch_size=5)
+            if not mobile_results:
+                logger.warning(f"[Enrich] Shopee API blocked (anti-fraud). {len(uncached)} items will be enriched browser-side.")
             for itemid, data in mobile_results.items():
                 enriched = {
                     "sold": data.get("sold", 0),

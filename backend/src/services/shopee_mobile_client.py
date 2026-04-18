@@ -2,7 +2,7 @@ import asyncio
 import random
 import time
 from typing import Dict, List, Optional, Any
-import httpx
+from curl_cffi.requests import AsyncSession
 from loguru import logger
 
 
@@ -20,15 +20,15 @@ class RateLimiter:
 
 
 MOBILE_USER_AGENTS = [
-    "Android app Shopee appver=29316 app_type=1",
-    "Android app Shopee appver=29315 app_type=1",
-    "Android app Shopee appver=29310 app_type=1",
+    "Android app Shopee appver=30127 app_type=1",
+    "Android app Shopee appver=30126 app_type=1",
+    "Android app Shopee appver=30120 app_type=1",
 ]
 
 WEB_USER_AGENTS = [
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
 ]
 
 
@@ -40,6 +40,12 @@ class ShopeeMobileClient:
         self.web_base = "https://shopee.co.id"
         self.rate_limiter = RateLimiter(min_interval=1.0)
         self._backoff_until = 0.0
+        self._session: Optional[AsyncSession] = None
+
+    async def _get_session(self) -> AsyncSession:
+        if self._session is None:
+            self._session = AsyncSession(impersonate="chrome131", timeout=20)
+        return self._session
 
     def _mobile_headers(self) -> Dict[str, str]:
         return {
@@ -49,23 +55,30 @@ class ShopeeMobileClient:
             "X-Requested-With": "com.shopee.id",
             "Content-Type": "application/json",
             "Accept": "application/json",
+            "Accept-Encoding": "gzip, deflate, br",
             "Accept-Language": "id-ID,id;q=0.9",
+            "Connection": "keep-alive",
         }
 
     def _web_headers(self) -> Dict[str, str]:
         return {
             "User-Agent": random.choice(WEB_USER_AGENTS),
             "Accept": "application/json",
+            "Accept-Encoding": "gzip, deflate, br",
             "Accept-Language": "id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7",
             "Referer": "https://shopee.co.id/",
             "Origin": "https://shopee.co.id",
+            "Sec-Ch-Ua": '"Chromium";v="131", "Not_A Brand";v="24"',
+            "Sec-Ch-Ua-Mobile": "?0",
+            "Sec-Ch-Ua-Platform": '"Windows"',
             "Sec-Fetch-Dest": "empty",
             "Sec-Fetch-Mode": "cors",
             "Sec-Fetch-Site": "same-origin",
+            "Connection": "keep-alive",
         }
 
     async def _request(
-        self, url: str, params: Dict, headers: Dict, max_retries: int = 3
+        self, url: str, params: Dict, headers: Dict, max_retries: int = 2
     ) -> Optional[Dict]:
         if time.monotonic() < self._backoff_until:
             wait = self._backoff_until - time.monotonic()
@@ -73,65 +86,60 @@ class ShopeeMobileClient:
             await asyncio.sleep(wait)
 
         await self.rate_limiter.wait()
+        session = await self._get_session()
 
         for attempt in range(max_retries):
             try:
-                timeout = httpx.Timeout(20.0, connect=10.0)
-                async with httpx.AsyncClient(timeout=timeout, follow_redirects=True) as client:
-                    resp = await client.get(url, params=params, headers=headers)
+                resp = await session.get(url, params=params, headers=headers)
 
-                    if resp.status_code == 429:
-                        backoff = (2 ** attempt) * 5
-                        self._backoff_until = time.monotonic() + backoff
-                        logger.warning(f"[ShopeeClient] 429 rate limited, backoff {backoff}s")
-                        await asyncio.sleep(backoff)
-                        continue
+                if resp.status_code == 429:
+                    backoff = (2 ** attempt) * 5
+                    self._backoff_until = time.monotonic() + backoff
+                    logger.warning(f"[ShopeeClient] 429 rate limited, backoff {backoff}s")
+                    await asyncio.sleep(backoff)
+                    continue
 
-                    if resp.status_code == 403:
-                        logger.warning(f"[ShopeeClient] 403 forbidden: {url}")
-                        return None
+                if resp.status_code in (403, 418):
+                    # 403/418 = Shopee anti-fraud block (requires browser cookies/JS SDK)
+                    return None
 
-                    if resp.status_code != 200:
-                        logger.warning(f"[ShopeeClient] HTTP {resp.status_code}: {url}")
-                        if attempt < max_retries - 1:
-                            await asyncio.sleep(2 ** attempt)
-                        continue
+                if resp.status_code != 200:
+                    logger.warning(f"[ShopeeClient] HTTP {resp.status_code}: {url}")
+                    if attempt < max_retries - 1:
+                        await asyncio.sleep(2 ** attempt)
+                    continue
 
-                    return resp.json()
+                return resp.json()
 
-            except httpx.TimeoutException:
-                logger.warning(f"[ShopeeClient] Timeout attempt {attempt+1}/{max_retries}: {url}")
-                if attempt < max_retries - 1:
-                    await asyncio.sleep(2 ** attempt)
             except Exception as e:
-                logger.error(f"[ShopeeClient] Error: {e}")
+                logger.warning(f"[ShopeeClient] Error attempt {attempt+1}/{max_retries}: {e}")
                 if attempt < max_retries - 1:
                     await asyncio.sleep(2 ** attempt)
 
         return None
 
-    # ── Item Detail (mobile) ──────────────────────────────────────
+    # ── Item Detail ─────────────────────────────────────────────
 
     async def get_item_detail(self, itemid: int, shopid: int) -> Optional[Dict[str, Any]]:
-        """Fetch single product detail via mobile API. Returns sold/rating/stock."""
-        data = await self._request(
-            f"{self.mobile_base}/api/v4/item/get",
-            params={"itemid": itemid, "shopid": shopid},
-            headers=self._mobile_headers(),
-        )
-        if not data:
-            return None
-
-        item = data.get("data") or data.get("item")
-        if not item:
-            return None
-
-        return self._extract_item_data(item)
+        # Try mobile API → web API fallback
+        for base, headers_fn in [
+            (self.mobile_base, self._mobile_headers),
+            (self.web_base, self._web_headers),
+        ]:
+            data = await self._request(
+                f"{base}/api/v4/item/get",
+                params={"itemid": itemid, "shopid": shopid},
+                headers=headers_fn(),
+            )
+            if data:
+                item = data.get("data") or data.get("item")
+                if item:
+                    return self._extract_item_data(item)
+        return None
 
     async def get_items_batch(
         self, items: List[Dict[str, int]], batch_size: int = 10
     ) -> Dict[int, Dict[str, Any]]:
-        """Fetch multiple item details. Returns {itemid: enriched_data}."""
         results: Dict[int, Dict[str, Any]] = {}
 
         for i in range(0, len(items), batch_size):
@@ -159,7 +167,6 @@ class ShopeeMobileClient:
     async def get_shop_products(
         self, shopid: int, offset: int = 0, limit: int = 30
     ) -> List[Dict[str, Any]]:
-        """Fetch shop recommended items via web API (still returns sold data)."""
         data = await self._request(
             f"{self.web_base}/api/v4/shop/rcmd_items",
             params={"shopid": shopid, "offset": offset, "limit": limit},
@@ -176,7 +183,6 @@ class ShopeeMobileClient:
     async def get_recommend_products(
         self, categoryid: int = 0, limit: int = 30
     ) -> List[Dict[str, Any]]:
-        """Fetch recommended products (still returns sold)."""
         data = await self._request(
             f"{self.web_base}/api/v4/recommend/recommend",
             params={"categoryid": categoryid, "limit": limit},
@@ -198,7 +204,6 @@ class ShopeeMobileClient:
     async def search_products(
         self, keyword: str, limit: int = 50, sort_by: str = "relevancy", offset: int = 0
     ) -> List[Dict[str, Any]]:
-        """Search via mobile API — returns full sold/rating data."""
         sort_map = {"sales": "sales", "price_asc": "price", "price_desc": "price", "latest": "ctime", "relevancy": "relevancy"}
         order_map = {"price_desc": "desc"}
 
@@ -219,7 +224,6 @@ class ShopeeMobileClient:
         )
 
         if not data:
-            # Fallback to web API
             return await self._search_web_fallback(keyword, limit, sort_by, offset)
 
         items_data = data.get("data", data)
@@ -300,3 +304,8 @@ class ShopeeMobileClient:
             "is_ad": bool(item.get("is_ad") or item.get("adsid") or item.get("ads_id") or item.get("campaignid")),
             "ctime": item.get("ctime", 0) or 0,
         }
+
+    async def close(self):
+        if self._session:
+            await self._session.close()
+            self._session = None

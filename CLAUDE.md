@@ -25,9 +25,9 @@ Extension (sensor)  →  POST /api/v1/products/enrich  →  Backend (otak)
 | File | Fungsi |
 |------|--------|
 | `extension/contents/SearchPageAnalytics.tsx` | Content script utama. Scraping, widget, modal, history, backend enrichment |
-| `extension/contents/ProductPageAnalytics.tsx` | PDP content script. Variant breakdown widget (harga, stok, terjual per variant) |
+| `extension/contents/ProductPageAnalytics.tsx` | PDP content script. Tabbed modal (Transaksi, Affiliate, Live, Kompetitor), variant breakdown, competitor search |
 | `extension/contents/inject-network-interceptor.ts` | Intercept Shopee API calls (fetch/XHR) di `document_start` |
-| `extension/background.ts` | Service worker. Interceptor injection, backend communication, enrichment relay |
+| `extension/background.ts` | Service worker. Interceptor injection, backend communication, enrichment relay, competitor search |
 | `extension/contents/SearchPageAnalytics/designTokens.ts` | Design tokens (colors, spacing, fontSize) |
 | `extension/contents/SearchPageAnalytics/styles.ts` | Shared styles |
 | `extension/contents/SearchPageAnalytics/types.ts` | TypeScript interfaces |
@@ -60,6 +60,7 @@ Extension (sensor)  →  POST /api/v1/products/enrich  →  Backend (otak)
 3. **DOM fallback**: `scrapeProductsFromDOM()` jika API data kosong
 4. **PDP cache**: Detail API responses cached for enrichment
 5. **PDP variant**: `fetchPDPData()` via `__shopeemaxFetch` (webpack hook) → `processPDPResponse()` → postMessage ke `ProductPageAnalytics.tsx`
+6. **PDP competitor**: `fetchCompetitors()` via `__shopeemaxFetch` → search API → postMessage `shopemax-competitor-data` ke `KompetitorTab`
 
 ## Shopee Data Sources
 - **Mobile API** (`mall.shopee.co.id`): Still returns full sold/rating data
@@ -94,6 +95,22 @@ Shopee punya 2 format URL PDP — KEDUA harus di-support:
 - Direct `fetch` dari ISOLATED world ke Shopee API → **403 Forbidden** (butuh anti-fraud headers)
 - Gunakan `__shopeemaxFetch` (webpack hook, MAIN world) untuk API calls
 
+## PDP Modal Tabs
+| Tab | Status | Data Source |
+|-----|--------|-------------|
+| Transaksi | Active | PDP API (`ctime`, `historical_sold`, `price`, `stock`, `item_rating`, `liked_count`) |
+| Affiliate | Placeholder | Coming Soon — Shopee tidak expose affiliate commission via API |
+| Live | Placeholder | Coming Soon — Shopee tidak expose live streaming data via API |
+| Kompetitor | Active | Search API via `__shopeemaxFetch` (lazy load saat tab diklik) |
+
+### PDP PostMessage Types
+| Type | Direction | Fungsi |
+|------|-----------|--------|
+| `shopemax-pdp-data-request` | ISOLATED → MAIN | Request PDP data dari interceptor |
+| `shopemax-pdp-data-ready` | MAIN → ISOLATED | PDP data response (variant, rating, sold) |
+| `shopemax-competitor-request` | ISOLATED → MAIN | Request competitor search |
+| `shopemax-competitor-data` | MAIN → ISOLATED | Competitor search results |
+
 ## Known Issues / Gotchas
 - Shopee DOM structure sering berubah — selector bisa break kapan saja
 - API interception butuh `run_at: 'document_start'` — kalau telat, data API tidak ter-capture
@@ -101,3 +118,5 @@ Shopee punya 2 format URL PDP — KEDUA harus di-support:
 - Rate limit Shopee: max ~1 req/sec, exponential backoff on 429
 - PDP API response bisa datang SEBELUM content script mount (`document_idle`) — pakai request/response pattern, bukan hanya listen
 - `plasmo dev` build butuh dev server running; untuk testing tanpa server, pakai `plasmo build` (prod) dari `build/chrome-mv3-prod/`
+- `__shopeemaxFetch` bisa hang tanpa reject — selalu wrap dengan `Promise.race` + timeout
+- Closure di React useEffect bisa stale — pakai `useRef` untuk track state yang perlu dicek di setTimeout/callback

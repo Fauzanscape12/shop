@@ -717,31 +717,8 @@ function shopeeMaxInterceptor() {
     return origSend.apply(this, arguments as any);
   };
 
-  // ── Enrichment via item API (MAIN world) ──
+  // ── Enrichment via item API (MAIN world, fallback for remaining items) ──
   let _enrichInFlight = false;
-
-  function simulateHumanScroll(): Promise<void> {
-    return new Promise(resolve => {
-      const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-      const stepSize = Math.ceil(docHeight / 8);
-      let step = 0;
-      const down = setInterval(() => {
-        step++;
-        window.scrollTo({ top: Math.min(step * stepSize, docHeight), behavior: 'smooth' });
-        if (step >= 8) {
-          clearInterval(down);
-          setTimeout(() => {
-            let up = 8;
-            const upI = setInterval(() => {
-              up--;
-              window.scrollTo({ top: Math.max(up * stepSize, 0), behavior: 'smooth' });
-              if (up <= 0) { clearInterval(upI); setTimeout(resolve, 300); }
-            }, 120);
-          }, 500);
-        }
-      }, 150);
-    });
-  }
 
   async function fetchOneItem(it: {itemid: number, shopid: number}): Promise<{id: string, data: any} | null> {
     try {
@@ -782,36 +759,67 @@ function shopeeMaxInterceptor() {
     });
     if (needsEnrich.length === 0) { _enrichInFlight = false; return; }
 
-    await simulateHumanScroll();
-    console.log(`[ShopeeMax] Enriching ${needsEnrich.length} items`);
+    const WORKERS = 2;
+    const DELAY_MIN = 1500;
+    const DELAY_MAX = 2500;
+    const FAIL_LIMIT = 3;
+
+    console.log(`[ShopeeMax] Enriching ${needsEnrich.length} items via item/get (${WORKERS} workers)`);
 
     const results: Record<string, any> = {};
-    for (let i = 0; i < needsEnrich.length; i++) {
-      // Stop if redirected to verify page
-      if (location.pathname.includes('/verify/')) {
-        console.log('[ShopeeMax] Verify page detected, stopping enrichment');
-        break;
-      }
-      const r = await fetchOneItem(needsEnrich[i]);
-      if (r) results[r.id] = r.data;
+    let stopped = false;
+    let fetched = 0;
 
-      // Update UI every 5 items
-      if ((i + 1) % 5 === 0 && Object.keys(results).length > 0) {
+    // Split items across workers (interleaved for fairness)
+    const queues: Array<Array<{itemid: number, shopid: number}>> = Array.from({length: WORKERS}, () => []);
+    needsEnrich.forEach((item, i) => queues[i % WORKERS].push(item));
+
+    const flushResults = () => {
+      if (Object.keys(results).length > 0) {
         enrichFromPDPCache();
-        const all = (window as any).shopeemaxCapturedProducts;
         postMsg('shopemax-enrich-response', { results: { ...results } });
-        postMsg('shopemax-data-ready', {
-          products: JSON.parse(JSON.stringify(all)),
-          count: all.length, newCount: 0, enriched: true
-        });
       }
-      // Delay between each request — human-like browsing
-      if (i < needsEnrich.length - 1) {
-        await new Promise(r => setTimeout(r, 1500 + Math.random() * 1500));
+    };
+
+    const worker = async (queue: Array<{itemid: number, shopid: number}>, workerId: number) => {
+      let consecutive403 = 0;
+      // Stagger workers so they don't fire simultaneously
+      if (workerId > 0) await new Promise(r => setTimeout(r, 800 * workerId));
+
+      for (let i = 0; i < queue.length; i++) {
+        if (stopped || location.pathname.includes('/verify/')) {
+          if (!stopped) console.log('[ShopeeMax] Verify page detected, stopping');
+          stopped = true;
+          break;
+        }
+        if (consecutive403 >= FAIL_LIMIT) {
+          console.log(`[ShopeeMax] Worker ${workerId} rate limited after ${i} items`);
+          stopped = true;
+          break;
+        }
+
+        const r = await fetchOneItem(queue[i]);
+        if (r) {
+          results[r.id] = r.data;
+          consecutive403 = 0;
+        } else {
+          consecutive403++;
+        }
+        fetched++;
+
+        if (fetched % 5 === 0) flushResults();
+
+        if (i < queue.length - 1) {
+          await new Promise(r => setTimeout(r, DELAY_MIN + Math.random() * (DELAY_MAX - DELAY_MIN)));
+        }
       }
-    }
+    };
+
+    await Promise.all(queues.map((q, i) => worker(q, i)));
+
     console.log(`[ShopeeMax] Done: ${Object.keys(results).length}/${needsEnrich.length}`);
     _enrichInFlight = false;
+    flushResults();
   }
 
   // Respond to data requests from late-loading content scripts (ISOLATED world)
@@ -875,13 +883,17 @@ async function ingestProducts(products: any[], keyword: string): Promise<any> {
 }
 
 async function enrichProducts(items: Array<{itemid: number, shopid: number}>): Promise<Record<string, any>> {
-  console.log(`[ShopeeMax] Enriching ${items.length} items`)
+  return enrichViaBackend(items)
+}
 
-  // Try backend first
+// Service worker enrichment: try backend API (server-side, no bot detection)
+async function enrichViaBackend(
+  items: Array<{itemid: number, shopid: number}>
+): Promise<Record<string, any>> {
   try {
     const backendUrl = await getBackendUrl()
     const controller = new AbortController()
-    const tid = setTimeout(() => controller.abort(), 5000)
+    const tid = setTimeout(() => controller.abort(), 8000)
     const response = await fetch(`${backendUrl}/api/v1/products/enrich`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -892,83 +904,14 @@ async function enrichProducts(items: Array<{itemid: number, shopid: number}>): P
     if (response.ok) {
       const data = await response.json()
       const results = data.results || {}
-      const hasData = Object.values(results).some((r: any) => r.historical_sold > 0 || r.sold > 0)
-      if (hasData) {
-        console.log(`[ShopeeMax] Backend enrichment OK: ${Object.keys(results).length} results`)
-        return results
+      const enriched = Object.entries(results).filter(([_, r]: any) => r.historical_sold > 0 || r.sold > 0)
+      if (enriched.length > 0) {
+        console.log(`[ShopeeMax] Backend: ${enriched.length} items enriched`)
+        return Object.fromEntries(enriched)
       }
-      console.log('[ShopeeMax] Backend returned no sold data, falling back to mobile API')
     }
-  } catch (e) {
-    console.log('[ShopeeMax] Backend unreachable, using mobile API fallback')
-  }
-
-  // Fallback: direct Shopee Mobile API call from service worker
-  return enrichViaMobileAPI(items)
-}
-
-async function fetchMobileItemDetail(itemid: number, shopid: number): Promise<any> {
-  try {
-    const resp = await fetch(
-      `https://mall.shopee.co.id/api/v4/item/get?itemid=${itemid}&shopid=${shopid}`,
-      {
-        headers: {
-          "X-API-SOURCE": "android",
-          "X-SHOPEE-LANGUAGE": "id",
-          "Accept": "application/json",
-        },
-      }
-    )
-    if (!resp.ok) {
-      console.warn(`[ShopeeMax] Mobile API ${resp.status} for item ${itemid}`)
-      return null
-    }
-    const json = await resp.json()
-    const item = json?.data || json?.item
-    if (!item) {
-      console.warn(`[ShopeeMax] Mobile API no item data for ${itemid}`)
-      return null
-    }
-
-    const ir = item.item_rating || {}
-    const ratingCounts = ir.rating_count || [0]
-
-    return {
-      sold: item.sold || 0,
-      historical_sold: item.historical_sold || 0,
-      rating: Math.round((ir.rating_star || 0) * 10) / 10,
-      stock: item.stock || 0,
-      review_count: ratingCounts[0] || item.cmt_count || 0,
-      price: (item.price || 0) > 100000 ? item.price / 100000 : (item.price || 0),
-      shop_location: item.shop_location || '',
-      is_official_shop: !!item.is_official_shop || !!item.show_official_shop_label,
-      is_preferred_plus_seller: !!item.is_preferred_plus_seller,
-      shopee_verified: !!item.shopee_verified || !!item.show_shopee_verified_label,
-      cached: false,
-    }
-  } catch (e) {
-    console.warn(`[ShopeeMax] Mobile API error for item ${itemid}:`, e)
-    return null
-  }
-}
-
-function sleep(ms: number) { return new Promise(r => setTimeout(r, ms)) }
-
-async function enrichViaMobileAPI(items: Array<{itemid: number, shopid: number}>): Promise<Record<string, any>> {
-  const results: Record<string, any> = {}
-  // Limit to prevent service worker timeout (MV3 has ~30s limit)
-  const toFetch = items.slice(0, 20)
-  console.log(`[ShopeeMax] Mobile API enrichment: ${toFetch.length}/${items.length} items`)
-
-  // Sequential with small delay to avoid rate limit
-  for (const it of toFetch) {
-    const data = await fetchMobileItemDetail(it.itemid, it.shopid)
-    if (data) results[String(it.itemid)] = data
-    await sleep(300)
-  }
-
-  console.log(`[ShopeeMax] Mobile API enrichment done: ${Object.keys(results).length} results`)
-  return results
+  } catch {}
+  return {}
 }
 
 // ── Message Handlers ───────────────────────────────────────────
@@ -982,6 +925,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       injectImmediately: true,
     }).catch(() => {});
     return;
+  }
+
+  if (request.action === "enrichViaBackend") {
+    enrichViaBackend(request.items || [])
+      .then(sendResponse)
+      .catch(() => sendResponse({}))
+    return true
   }
 
   if (request.action === "enrichProducts") {

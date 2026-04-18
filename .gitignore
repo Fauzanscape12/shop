@@ -108,3 +108,6 @@ temp/
 *.egg-info/
 dist/
 build/
+
+# Brave debug profile
+brave-profile/
